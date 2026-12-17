@@ -1,220 +1,736 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="siang">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Taman Arkeologi Leang-Leang</title>
+    <title>Taman Purbakala Leang-Leang, jejak peradaban purba di karst Maros</title>
+    <meta name="description" content="Taman Purbakala Leang-Leang di Maros, Sulawesi Selatan: lukisan cap telapak tangan dan babi rusa yang diperkirakan berusia lebih dari 40.000 tahun, di tengah karst yang asri.">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#120d0a">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 1 106 122'%3E%3Crect x='26' y='60' width='50' height='56' rx='22' fill='%23c9532e'/%3E%3Cg stroke='%23c9532e' stroke-width='11' stroke-linecap='round'%3E%3Cpath d='M38 66L34 20M51 64L51 8M64 66L68 18M75 76L91 44M28 88L5 62'/%3E%3C/g%3E%3C/svg%3E">
+
+    <script>
+        /* Pasang tema tersimpan sebelum halaman digambar agar tidak berkedip. */
+        (function () {
+            var d = document.documentElement;
+            try {
+                var t = localStorage.getItem('leang-theme');
+                if (t === 'gua' || t === 'siang') d.dataset.theme = t;
+            } catch (e) {}
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap">
+
+    <!-- daisyUI + Tailwind lewat CDN, tanpa build -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3/daisyui.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"></script>
+    <style type="text/tailwindcss">
+        @theme inline {
+            --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+            --font-serif: "Literata", Georgia, "Times New Roman", serif;
+            --color-base-100: var(--color-base-100);
+            --color-base-200: var(--color-base-200);
+            --color-base-300: var(--color-base-300);
+            --color-base-content: var(--color-base-content);
+            --color-primary: var(--color-primary);
+            --color-primary-content: var(--color-primary-content);
+            --color-secondary: var(--color-secondary);
+            --color-secondary-content: var(--color-secondary-content);
+            --color-accent: var(--color-accent);
+            --color-accent-content: var(--color-accent-content);
+            --color-neutral: var(--color-neutral);
+            --color-neutral-content: var(--color-neutral-content);
+            --color-success: var(--color-success);
+            --color-error: var(--color-error);
+        }
+    </style>
 </head>
 
-<body>
-    <header>
-        <div class="hero">
-            <h1>Taman Purbakala Leang-Leang</h1>
-            <p><em>Menelusuri Jejak Peradaban Purba dan Keindahan Karst Maros</em></p>
-        </div>
+<body class="overflow-x-clip bg-base-100 font-sans text-base-content antialiased">
+    <a href="#informasi" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-3 focus:font-semibold focus:text-primary-content">Lewati ke konten utama</a>
+    <div id="progress" class="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left scale-x-0 bg-primary" aria-hidden="true"></div>
 
-        <nav>
-            <ul>
-                <li><a href="#informasi">Informasi Utama</a></li>
-                <li><a href="#galeri">Galeri Destinasi</a></li>
-                <li><a href="#aktivitas">Daftar Aktivitas</a></li>
-                <li><a href="#lokasi">Informasi Lokasi</a></li>
-                <li><a href="#tabel-info">Tabel Informasi</a></li>
-                <li><a href="#multimedia">Video Tur</a></li>
-                <li><a href="#formulir">Form Ulasan & Saran</a></li>
+    <!-- Definisi SVG: stensil cap tangan, ikon merek, dan sprite ikon Hugeicons -->
+    <svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
+        <defs>
+            <filter id="spray" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+                <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="4" result="warp"/>
+                <feDisplacementMap in="SourceGraphic" in2="warp" scale="12" result="d"/>
+                <feGaussianBlur in="d" stdDeviation="3.2" result="b"/>
+                <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="9" result="g"/>
+                <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 0 0 0 1.75" result="ga"/>
+                <feComposite in="b" in2="ga" operator="in"/>
+            </filter>
+            <filter id="rough" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+                <feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="2" seed="2" result="w"/>
+                <feDisplacementMap in="SourceGraphic" in2="w" scale="4" result="d"/>
+                <feGaussianBlur in="d" stdDeviation="0.7"/>
+            </filter>
+            <mask id="hm" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="170">
+                <rect x="-20" y="-20" width="140" height="170" fill="#fff"/>
+                <g filter="url(#rough)" fill="#000" stroke="#000" stroke-linecap="round">
+                    <rect x="26" y="60" width="50" height="56" rx="22" stroke="none"/>
+                    <path d="M38 66L34 20M51 64L51 8M64 66L68 18M75 76L91 44M28 88L5 62" stroke-width="11" fill="none"/>
+                </g>
+            </mask>
+            <symbol id="hand-stencil" viewBox="-20 -20 140 170">
+                <g mask="url(#hm)"><ellipse cx="50" cy="63" rx="58" ry="68" fill="currentColor" filter="url(#spray)"/></g>
+            </symbol>
+            <symbol id="hand-icon" viewBox="0 0 100 130">
+                <rect x="26" y="60" width="50" height="56" rx="22" fill="currentColor"/>
+                <path d="M38 66L34 20M51 64L51 8M64 66L68 18M75 76L91 44M28 88L5 62" stroke="currentColor" stroke-width="11" stroke-linecap="round" fill="none"/>
+            </symbol>
+        </defs>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none"><path d="M4 5L20 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M4 12L20 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M4 19L20 19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none"><path d="M18.9991 19L5 5.00098" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M19 5L5.00092 18.999" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none"><path d="M17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12C7 9.23858 9.23858 7 12 7C14.7614 7 17 9.23858 17 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 2V3.5M12 20.5V22M19.0708 19.0713L18.0101 18.0106M5.98926 5.98926L4.9286 4.9286M22 12H20.5M3.5 12H2M19.0713 4.92871L18.0106 5.98937M5.98975 18.0107L4.92909 19.0714" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none"><path d="M21.5 14.0784C20.3003 14.7189 18.9301 15.0821 17.4751 15.0821C12.7491 15.0821 8.91792 11.2509 8.91792 6.52485C8.91792 5.06986 9.28105 3.69968 9.92163 2.5C5.66765 3.49698 2.5 7.31513 2.5 11.8731C2.5 17.1899 6.8101 21.5 12.1269 21.5C16.6849 21.5 20.503 18.3324 21.5 14.0784Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none"><path d="M13.6177 21.367C13.1841 21.773 12.6044 22 12.0011 22C11.3978 22 10.8182 21.773 10.3845 21.367C6.41302 17.626 1.09076 13.4469 3.68627 7.37966C5.08963 4.09916 8.45834 2 12.0011 2C15.5439 2 18.9126 4.09916 20.316 7.37966C22.9082 13.4393 17.599 17.6389 13.6177 21.367Z" stroke="currentColor" stroke-width="1.5"/><path d="M15.5 11C15.5 12.933 13.933 14.5 12 14.5C10.067 14.5 8.5 12.933 8.5 11C8.5 9.067 10.067 7.5 12 7.5C13.933 7.5 15.5 9.067 15.5 11Z" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M12 8V12L14 14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24" fill="none"><path d="M2.46433 9.34375C2.21579 9.34375 1.98899 9.14229 2.00041 8.87895C2.06733 7.33687 2.25481 6.33298 2.78008 5.53884C3.08228 5.08196 3.45765 4.68459 3.88923 4.36468C5.05575 3.5 6.70139 3.5 9.99266 3.5H14.0074C17.2986 3.5 18.9443 3.5 20.1108 4.36468C20.5424 4.68459 20.9177 5.08196 21.2199 5.53884C21.7452 6.33289 21.9327 7.33665 21.9996 8.87843C22.011 9.14208 21.7839 9.34375 21.5351 9.34375C20.1493 9.34375 19.0259 10.533 19.0259 12C19.0259 13.467 20.1493 14.6562 21.5351 14.6562C21.7839 14.6562 22.011 14.8579 21.9996 15.1216C21.9327 16.6634 21.7452 17.6671 21.2199 18.4612C20.9177 18.918 20.5424 19.3154 20.1108 19.6353C18.9443 20.5 17.2986 20.5 14.0074 20.5H9.99266C6.70139 20.5 5.05575 20.5 3.88923 19.6353C3.45765 19.3154 3.08228 18.918 2.78008 18.4612C2.25481 17.667 2.06733 16.6631 2.00041 15.1211C1.98899 14.8577 2.21579 14.6562 2.46433 14.6562C3.85012 14.6562 4.97352 13.467 4.97352 12C4.97352 10.533 3.85012 9.34375 2.46433 9.34375Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/><path d="M9 3.5L9 20.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24" fill="none"><path d="M12.6974 3.5H11.303C10.5884 3.5 10.2311 3.5 9.91067 3.612C9.71499 3.68039 9.53113 3.77879 9.36568 3.90367C9.09474 4.10816 8.89655 4.40544 8.50018 5L8.50017 5.00001C8.29717 5.30453 7.99794 5.75337 7.87867 5.87871C7.58314 6.18927 7.19563 6.39666 6.77329 6.47029C6.60284 6.5 6.41985 6.5 6.05387 6.5C5.07379 6.5 4.58376 6.5 4.18307 6.61342C3.18074 6.89716 2.39734 7.68055 2.1136 8.68289C2.00018 9.08357 2.00018 9.57361 2.00018 10.5537V14.5C2.00018 17.3284 2.00018 18.7426 2.87886 19.6213C3.75754 20.5 5.17176 20.5 8.00018 20.5H16.0002C18.8286 20.5 20.2428 20.5 21.1215 19.6213C22.0002 18.7426 22.0002 17.3284 22.0002 14.5V10.5537C22.0002 9.57361 22.0002 9.08357 21.8868 8.68289C21.603 7.68055 20.8196 6.89716 19.8173 6.61342C19.4166 6.5 18.9266 6.5 17.9465 6.5C17.5805 6.5 17.3975 6.5 17.2271 6.47029C16.8047 6.39666 16.4172 6.18927 16.1217 5.87871C16.0024 5.75336 15.7032 5.30451 15.5002 5C15.1038 4.40544 14.9056 4.10816 14.6347 3.90367C14.4692 3.77879 14.2854 3.68039 14.0897 3.612C13.7693 3.5 13.412 3.5 12.6974 3.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M16.0002 13C16.0002 15.2091 14.2093 17 12.0002 17C9.79104 17 8.00018 15.2091 8.00018 13C8.00018 10.7909 9.79104 9 12.0002 9C14.2093 9 16.0002 10.7909 16.0002 13Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M19.1252 9.5H19.0002M19.2502 9.5C19.2502 9.63807 19.1383 9.75 19.0002 9.75C18.8621 9.75 18.7502 9.63807 18.7502 9.5C18.7502 9.36193 18.8621 9.25 19.0002 9.25C19.1383 9.25 19.2502 9.36193 19.2502 9.5Z" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none"><path d="M9.00005 6C9.00005 6 15 10.4189 15 12C15 13.5812 9 18 9 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24" fill="none"><path d="M9 6.65032C9 6.65032 15.9383 6.10759 16.9154 7.08463C17.8924 8.06167 17.3496 15 17.3496 15M16.5 7.5L6.5 17.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24" fill="none"><path d="M17.9998 15C17.9998 15 13.5809 9.00001 11.9998 9C10.4187 8.99999 5.99985 15 5.99985 15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24" fill="none"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="none"><path d="M18.8906 12.846C18.5371 14.189 16.8667 15.138 13.5257 17.0361C10.296 18.8709 8.6812 19.7884 7.37983 19.4196C6.8418 19.2671 6.35159 18.9776 5.95624 18.5787C5 17.6139 5 15.7426 5 12C5 8.2574 5 6.3861 5.95624 5.42132C6.35159 5.02245 6.8418 4.73288 7.37983 4.58042C8.6812 4.21165 10.296 5.12907 13.5257 6.96393C16.8667 8.86197 18.5371 9.811 18.8906 11.154C19.0365 11.7084 19.0365 12.2916 18.8906 12.846Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none"><path d="M21.5 7.99976L14.0518 11.5596C12.747 12.1468 11.253 12.1468 9.94818 11.5596L2.5 7.99976" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M9 4H15C18.2998 4 19.9497 4 20.9749 5.02513C22 6.05025 22 7.70017 22 11V13C22 16.2998 22 17.9497 20.9749 18.9749C19.9497 20 18.2998 20 15 20H9C5.70017 20 4.05025 20 3.02513 18.9749C2 17.9497 2 16.2998 2 13V11C2 7.70017 2 6.05025 3.02513 5.02513C4.05025 4 5.70017 4 9 4Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24" fill="none"><path d="M3 12C3 7.75736 3 5.63604 4.31802 4.31802C5.63604 3 7.75736 3 12 3C16.2426 3 18.364 3 19.682 4.31802C21 5.63604 21 7.75736 21 12C21 16.2426 21 18.364 19.682 19.682C18.364 21 16.2426 21 12 21C7.75736 21 5.63604 21 4.31802 19.682C3 18.364 3 16.2426 3 12Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M17.3748 6.75024H17.2498M17.4998 6.75024C17.4998 6.88832 17.3878 7.00024 17.2498 7.00024C17.1117 7.00024 16.9998 6.88832 16.9998 6.75024C16.9998 6.61217 17.1117 6.50024 17.2498 6.50024C17.3878 6.50024 17.4998 6.61217 17.4998 6.75024Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24" fill="none"><path d="M2.5 12L4.5 13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M21.5 12.5L19.5 13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M8 17.5L8.24567 16.8858C8.61101 15.9725 8.79368 15.5158 9.17461 15.2579C9.55553 15 10.0474 15 11.0311 15H12.9689C13.9526 15 14.4445 15 14.8254 15.2579C15.2063 15.5158 15.389 15.9725 15.7543 16.8858L16 17.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M2 17V19.882C2 20.2607 2.24075 20.607 2.62188 20.7764C2.86918 20.8863 3.10538 21 3.39058 21H5.10942C5.39462 21 5.63082 20.8863 5.87812 20.7764C6.25925 20.607 6.5 20.2607 6.5 19.882V18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M17.5 18V19.882C17.5 20.2607 17.7408 20.607 18.1219 20.7764C18.3692 20.8863 18.6054 21 18.8906 21H20.6094C20.8946 21 21.1308 20.8863 21.3781 20.7764C21.7592 20.607 22 20.2607 22 19.882V17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M20 8.5L21 8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M4 8.5L3 8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M4.5 9L5.5883 5.73509C6.02832 4.41505 6.24832 3.75503 6.7721 3.37752C7.29587 3 7.99159 3 9.38304 3H14.617C16.0084 3 16.7041 3 17.2279 3.37752C17.7517 3.75503 17.9717 4.41505 18.4117 5.73509L19.5 9" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/><path d="M4.5 9H19.5C20.4572 10.0135 22 11.4249 22 12.9996V16.4702C22 17.0407 21.6205 17.5208 21.1168 17.5875L18 18H6L2.88316 17.5875C2.37955 17.5208 2 17.0407 2 16.4702V12.9996C2 11.4249 3.54279 10.0135 4.5 9Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+    <symbol id="i-bike" viewBox="0 0 24 24" fill="none"><circle cx="19.5" cy="16.5" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M14.416 18C14.1484 17.3875 14 16.7111 14 16C14 13.2386 16.2386 11 19 11C19.3425 11 19.6769 11.0344 20 11.1" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/><circle cx="4.5" cy="16.5" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M6.43023 9.62979H8.15662C8.61216 9.62979 9.05405 9.47428 9.40918 9.18898L11.2373 7.7204C11.4148 7.57776 11.6358 7.5 11.8636 7.5H15L12.2843 12.4789C12.109 12.8001 11.7723 13 11.4064 13H9.5M6.43023 9.62979H4M6.43023 9.62979L9.5 13M9.5 13L7 16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M17 11L13.9923 5.73649C13.5873 5.02784 13.3849 4.67352 13.0835 4.43408C12.9313 4.31313 12.7622 4.21503 12.5817 4.14287C12.2243 4 11.8162 4 11 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24" fill="none"><path d="M15.8667 3.7804C16.7931 3.03188 17.8307 2.98644 18.9644 3.00233C19.5508 3.01055 19.844 3.01467 20.0792 3.10588C20.4524 3.2506 20.7494 3.54764 20.8941 3.92081C20.9853 4.15601 20.9894 4.4492 20.9977 5.03557C21.0136 6.16926 20.9681 7.20686 20.2196 8.13326C19.5893 8.91337 18.5059 9.32101 17.9846 10.1821C17.5866 10.8395 17.772 11.5203 17.943 12.2209L19.2228 17.4662C19.4779 18.5115 19.2838 19.1815 18.5529 19.9124C18.164 20.3013 17.8405 20.2816 17.5251 19.779L13.6627 13.6249L11.8181 15.0911C11.1493 15.6228 10.8149 15.8886 10.6392 16.2627C10.2276 17.1388 10.4889 18.4547 10.5022 19.4046C10.5096 19.9296 10.0559 20.9644 9.41391 20.9993C9.01756 21.0209 8.88283 20.5468 8.75481 20.2558L7.52234 17.4544C7.2276 16.7845 7.21552 16.7724 6.54556 16.4777L3.74415 15.2452C3.45318 15.1172 2.97914 14.9824 3.00071 14.5861C3.03565 13.9441 4.07036 13.4904 4.59536 13.4978C5.54532 13.5111 6.86122 13.7724 7.73734 13.3608C8.11142 13.1851 8.37724 12.8507 8.90888 12.1819L10.3751 10.3373L4.22103 6.47489C3.71845 6.15946 3.69872 5.83597 4.08755 5.44715C4.8185 4.7162 5.48851 4.52214 6.53377 4.77718L11.7791 6.05703C12.4797 6.22798 13.1605 6.41343 13.8179 6.0154C14.679 5.49411 15.0866 4.41074 15.8667 3.7804Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none"><path d="M16 2V6M8 2V6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M13 4H11C7.22876 4 5.34315 4 4.17157 5.17157C3 6.34315 3 8.22876 3 12V14C3 17.7712 3 19.6569 4.17157 20.8284C5.34315 22 7.22876 22 11 22H13C16.7712 22 18.6569 22 19.8284 20.8284C21 19.6569 21 17.7712 21 14V12C21 8.22876 21 6.34315 19.8284 5.17157C18.6569 4 16.7712 4 13 4Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M3 10H21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M12.1258 14H12.0008M12.1258 18H12.0008M7.625 14H7.5M7.625 18H7.5M16.625 14H16.5M12.2508 14C12.2508 14.1381 12.1389 14.25 12.0008 14.25C11.8628 14.25 11.7508 14.1381 11.7508 14C11.7508 13.8619 11.8628 13.75 12.0008 13.75C12.1389 13.75 12.2508 13.8619 12.2508 14ZM12.2508 18C12.2508 18.1381 12.1389 18.25 12.0008 18.25C11.8628 18.25 11.7508 18.1381 11.7508 18C11.7508 17.8619 11.8628 17.75 12.0008 17.75C12.1389 17.75 12.2508 17.8619 12.2508 18ZM7.75 14C7.75 14.1381 7.63807 14.25 7.5 14.25C7.36193 14.25 7.25 14.1381 7.25 14C7.25 13.8619 7.36193 13.75 7.5 13.75C7.63807 13.75 7.75 13.8619 7.75 14ZM7.75 18C7.75 18.1381 7.63807 18.25 7.5 18.25C7.36193 18.25 7.25 18.1381 7.25 18C7.25 17.8619 7.36193 17.75 7.5 17.75C7.63807 17.75 7.75 17.8619 7.75 18ZM16.75 14C16.75 14.1381 16.6381 14.25 16.5 14.25C16.3619 14.25 16.25 14.1381 16.25 14C16.25 13.8619 16.3619 13.75 16.5 13.75C16.6381 13.75 16.75 13.8619 16.75 14Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24" fill="none"><path d="M12 22V9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M15 17H16C18.7614 17 21 14.7614 21 12C21 9.5807 19.2818 7.56271 16.999 7.09982C16.999 4.3384 15 2 12 2C9 2 7.00097 4.3384 7.00097 7.09982C4.71825 7.56271 3 9.5807 3 12C3 14.7614 5.23858 17 8 17H9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M12 15L14.5 12.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M12 13L9.5 10.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M10 22H14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none"><path d="M7.99978 3.5H6.60021C4.43183 3.5 3.34764 3.5 2.67399 4.17362C2.00034 4.84724 2.00029 5.93144 2.00021 8.09982L2 13.3998C1.99992 15.5684 1.99987 16.6526 2.67353 17.3263C3.34719 18 4.43146 18 6.6 18H8.95042C10.4329 18 11.7092 19.0464 11.9999 20.5V5.5C11.0556 4.24097 9.99989 3.5 7.99978 3.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M16.0001 3.5H17.3997C19.5681 3.5 20.6523 3.5 21.3259 4.17362C21.9996 4.84724 21.9996 5.93144 21.9997 8.09982L21.9999 13.3998C22 15.5684 22 16.6526 21.3264 17.3263C20.6527 18 19.5684 18 17.3999 18H15.0495C13.567 18 12.2907 19.0464 12 20.5V5.5C12.9443 4.24097 14 3.5 16.0001 3.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+    <symbol id="i-torch" viewBox="0 0 24 24" fill="none"><path d="M15 3H9C8.05719 3 7.58579 3 7.29289 3.29289C7 3.58579 7 4.05719 7 5V6C7 7.04416 7.27249 8.07025 7.79054 8.97683L9 11V18C9 18.9319 9 19.3978 9.15224 19.7654C9.35523 20.2554 9.74458 20.6448 10.2346 20.8478C10.6022 21 11.0681 21 12 21C12.9319 21 13.3978 21 13.7654 20.8478C14.2554 20.6448 14.6448 20.2554 14.8478 19.7654C15 19.3978 15 18.9319 15 18V11L16.2095 8.97683C16.7275 8.07025 17 7.04416 17 6V5C17 4.05719 17 3.58579 16.7071 3.29289C16.4142 3 15.9428 3 15 3Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M7 6H17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M12 13V15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24" fill="none"><path d="M10 10L5 22M14 10L19 22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M12 4L12 2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><circle cx="12" cy="7" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M3 13C4.99073 16.0242 8.27968 18 12 18C15.7203 18 19.0093 16.0242 21 13" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/><path d="M12 17V19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+    <symbol id="i-mount" viewBox="0 0 24 24" fill="none"><path d="M16 20H2L5.22457 10.7557C6.79555 6.25189 7.58104 4 9 4C10.3373 4 11.1119 6 12.5116 10" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/><path d="M6 20H22L17.4066 12.6585C15.8806 10.2195 15.1176 9 14 9C12.8824 9 12.1194 10.2195 10.5934 12.6585L9.12837 15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+    <symbol id="i-foot" viewBox="0 0 24 24" fill="none"><path d="M10.535 10.2187L9.99444 12.4393C9.746 13.4599 9.62179 13.9701 9.24607 14.2823C9.21466 14.3084 9.18215 14.3333 9.14863 14.3568C8.74779 14.6384 8.20467 14.6384 7.11844 14.6384H6.44056C5.71535 14.6384 5.35274 14.6384 5.05823 14.5126C4.7893 14.3978 4.56057 14.2103 4.39963 13.9727C4.22339 13.7125 4.16475 13.3672 4.04748 12.6765L3.5637 9.8272C3.16319 7.46831 4.68869 5.20279 7.08482 4.59797L7.29168 4.54575C8.7774 4.17073 10.2847 5.07654 10.5916 6.52879C10.8492 7.74826 10.8299 9.00715 10.535 10.2187Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/><path d="M5.48863 17.5793H8.32119C8.93314 17.5793 9.42923 18.0581 9.42923 18.6487V19.0641C9.42923 20.4096 8.29905 21.5004 6.90491 21.5004C5.51077 21.5004 4.38059 20.4096 4.38059 19.0641V18.6487C4.38059 18.0581 4.87668 17.5793 5.48863 17.5793Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/><path d="M13.463 8.25779L14.0036 10.4784C14.252 11.4989 14.3763 12.0092 14.752 12.3214C14.7834 12.3475 14.8159 12.3724 14.8494 12.3959C15.2502 12.6775 15.7934 12.6775 16.8796 12.6775H17.5575C18.2827 12.6775 18.6453 12.6775 18.9398 12.5517C19.2087 12.4368 19.4375 12.2493 19.5984 12.0118C19.7747 11.7516 19.8333 11.4063 19.9506 10.7156L20.4343 7.86626C20.8348 5.50737 19.3094 3.24185 16.9132 2.63703L16.7064 2.58482C15.2206 2.20979 13.7133 3.1156 13.4065 4.56785C13.1488 5.78732 13.1681 7.04621 13.463 8.25779Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/><path d="M18.5094 15.6183H15.6769C15.0649 15.6183 14.5688 16.0971 14.5688 16.6877V17.1032C14.5688 18.4487 15.699 19.5394 17.0931 19.5394C18.4873 19.5394 19.6174 18.4487 19.6174 17.1032V16.6877C19.6174 16.0971 19.1214 15.6183 18.5094 15.6183Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24" fill="none"><path d="M7.64584 15.7108C7.23279 14.8966 7 13.9755 7 13C7 9.78484 9.5 7.5 13 7C17.0817 6.4169 18.8333 4.16667 20 3C23.5 16 17 19 13 19C11.9071 19 10.8825 18.7078 10 18.1973" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M3 21C3.5 18 5.45791 16.1355 10 15C13.2167 14.1958 15.4634 12.1791 17 10.0549" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24" fill="none"><circle cx="18" cy="5" r="3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><circle cx="6" cy="19" r="3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M12 5H8.5C6.567 5 5 6.567 5 8.5C5 10.433 6.567 12 8.5 12H15.5C17.433 12 19 13.567 19 15.5C19 17.433 17.433 19 15.5 19H12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none"><path d="M12.001 4.00101V20.001" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M20.001 12.001L4.00098 12.001" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24" fill="none"><path d="M20 12L4 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12.75C8 12.75 9.6 13.6625 10.4 15C10.4 15 12.8 9.75 16 8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+    <symbol id="i-paint" viewBox="0 0 24 24" fill="none"><path d="M3.89089 20.8727L3 21L3.12727 20.1091C3.32086 18.754 3.41765 18.0764 3.71832 17.4751C4.01899 16.8738 4.50296 16.3898 5.47091 15.4218L16.9827 3.91009C17.4062 3.48654 17.618 3.27476 17.8464 3.16155C18.2811 2.94615 18.7914 2.94615 19.2261 3.16155C19.4546 3.27476 19.6663 3.48654 20.0899 3.91009C20.5135 4.33365 20.7252 4.54543 20.8385 4.77389C21.0539 5.20856 21.0539 5.71889 20.8385 6.15356C20.7252 6.38201 20.5135 6.59379 20.0899 7.01735L8.57816 18.5291C7.61022 19.497 7.12625 19.981 6.52491 20.2817C5.92357 20.5823 5.246 20.6791 3.89089 20.8727Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M6 15L9 18M8.5 12.5L11.5 15.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+    <symbol id="i-waves" viewBox="0 0 24 24" fill="none"><path d="M3 12H6C7.10457 12 8 11.1046 8 10V7C8 5.89543 8.89543 5 10 5C11.1046 5 12 5.89543 12 7V17.0002C12 18.1047 12.8953 19 13.9998 19C15.1043 19 15.9996 18.1047 15.9996 17.0002L15.9996 14C15.9996 12.8954 16.8951 12 17.9996 12H20.9996" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+    </svg>
+
+    <!-- ========== NAVBAR ========== -->
+    <header id="nav" class="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-8">
+        <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full border border-base-content/10 bg-base-100/80 py-2 pl-5 pr-2 shadow-lg shadow-black/5 backdrop-blur-xl" aria-label="Navigasi utama">
+            <a href="#beranda" class="flex items-center gap-2.5 text-lg font-extrabold tracking-tight" aria-label="Leang-Leang, ke awal halaman">
+                <svg class="h-6 w-[1.15rem] text-primary" viewBox="0 0 100 130" aria-hidden="true"><use href="#hand-icon"/></svg>
+                <span>Leang-Leang</span>
+            </a>
+
+            <ul id="nav-links" class="relative hidden items-center lg:flex">
+                <span id="nav-pill" class="pointer-events-none absolute inset-y-0 left-0 w-0 rounded-full bg-primary/15 opacity-0 transition-[transform,width,opacity] duration-300 ease-out" aria-hidden="true"></span>
+                <li class="relative z-10"><a href="#informasi" class="block rounded-full px-4 py-2.5 text-center text-sm font-medium transition-colors aria-[current=true]:text-primary">Tentang</a></li>
+                <li class="relative z-10"><a href="#galeri" class="block rounded-full px-4 py-2.5 text-center text-sm font-medium transition-colors aria-[current=true]:text-primary">Galeri</a></li>
+                <li class="relative z-10"><a href="#aktivitas" class="block rounded-full px-4 py-2.5 text-center text-sm font-medium transition-colors aria-[current=true]:text-primary">Aktivitas</a></li>
+                <li class="relative z-10"><a href="#lokasi" class="block rounded-full px-4 py-2.5 text-center text-sm font-medium transition-colors aria-[current=true]:text-primary">Lokasi</a></li>
+                <li class="relative z-10"><a href="#tabel-info" class="block rounded-full px-4 py-2.5 text-center text-sm font-medium transition-colors aria-[current=true]:text-primary">Tiket dan jam</a></li>
+                <li class="relative z-10"><a href="#multimedia" class="block rounded-full px-4 py-2.5 text-center text-sm font-medium transition-colors aria-[current=true]:text-primary">Video</a></li>
+                <li class="relative z-10"><a href="#formulir" class="block rounded-full px-4 py-2.5 text-center text-sm font-medium transition-colors aria-[current=true]:text-primary">Ulasan</a></li>
             </ul>
+
+            <div class="flex items-center gap-1.5">
+                <a href="#tabel-info" data-magnet class="btn btn-primary hidden h-10 min-h-0 rounded-full px-5 sm:inline-flex">
+                    <svg class="size-5" aria-hidden="true"><use href="#i-ticket"/></svg>
+                    Lihat tiket
+                </a>
+                <button id="theme-btn" type="button" class="btn btn-ghost btn-circle size-10 min-h-0" aria-label="Ganti ke tema gelap">
+                    <svg class="block size-5 in-data-[theme=gua]:hidden" aria-hidden="true"><use href="#i-moon"/></svg>
+                    <svg class="hidden size-5 in-data-[theme=gua]:block" aria-hidden="true"><use href="#i-sun"/></svg>
+                </button>
+                <button id="menu-btn" type="button" class="btn btn-ghost btn-circle size-10 min-h-0 lg:hidden" aria-label="Buka menu" aria-expanded="false" aria-controls="menu">
+                    <svg class="size-6" aria-hidden="true"><use href="#i-menu"/></svg>
+                </button>
+            </div>
         </nav>
     </header>
 
-    <main>
-        <!-- 3. Informasi Utama Destinasi -->
-        <section id="informasi">
-            <h2>Tentang Taman Purbakala Leang-Leang</h2>
+    <!-- Menu layar penuh (mobile) -->
+    <div id="menu" data-lenis-prevent class="invisible fixed inset-0 z-40 flex flex-col justify-center bg-neutral px-8 text-neutral-content opacity-0 lg:hidden" aria-hidden="true">
+        <ul class="space-y-1 text-5xl font-extrabold tracking-tight sm:text-6xl">
+            <li class="overflow-hidden"><a data-menu-link href="#informasi" class="block py-1">Tentang</a></li>
+            <li class="overflow-hidden"><a data-menu-link href="#galeri" class="block py-1">Galeri</a></li>
+            <li class="overflow-hidden"><a data-menu-link href="#aktivitas" class="block py-1">Aktivitas</a></li>
+            <li class="overflow-hidden"><a data-menu-link href="#lokasi" class="block py-1">Lokasi</a></li>
+            <li class="overflow-hidden"><a data-menu-link href="#tabel-info" class="block py-1">Tiket dan jam</a></li>
+            <li class="overflow-hidden"><a data-menu-link href="#multimedia" class="block py-1">Video</a></li>
+            <li class="overflow-hidden"><a data-menu-link href="#formulir" class="block py-1">Ulasan</a></li>
+        </ul>
+        <p class="mt-10 text-sm text-neutral-content/70">Buka setiap hari 07.30 - 17.00 WITA</p>
+    </div>
 
-            <div class="info-box">
-                <span class="tag">Warisan Prasejarah</span>
-                <p>Taman Purbakala Leang-Leang merupakan situs cagar budaya prasejarah yang terletak di Kabupaten Maros, Sulawesi Selatan. Kawasan ini berdiri di antara hamparan tebing karst terbesar kedua di dunia, menawarkan kombinasi unik antara wisata edukasi sejarah dan keindahan alam.</p>
+    <main id="main" class="overflow-x-clip">
+        <!-- ========== HERO: dinding gua yang diterangi obor ========== -->
+        <section id="beranda" data-hero class="relative isolate flex min-h-svh touch-pan-y items-end overflow-hidden bg-[#120d0a] text-[#f3eee2] [--tr:0px] [--tx:62%] [--ty:38%]" aria-labelledby="judul">
+            <div class="absolute inset-0 -z-30 overflow-hidden" aria-hidden="true">
+                <img data-hero-img src="assets/images/tangan-leang-pettae.jpg" alt="" class="absolute inset-0 size-full object-cover brightness-[.3] saturate-75">
+            </div>
+            <div class="absolute inset-0 -z-20 overflow-hidden [mask-image:radial-gradient(circle_var(--tr)_at_var(--tx)_var(--ty),#000_0%,rgba(0,0,0,.9)_38%,transparent_100%)]" aria-hidden="true">
+                <img data-hero-img src="assets/images/tangan-leang-pettae.jpg" alt="" class="absolute inset-0 size-full object-cover brightness-110 contrast-105">
+            </div>
+            <div class="pointer-events-none absolute inset-0 -z-10 mix-blend-screen [background:radial-gradient(circle_var(--tr)_at_var(--tx)_var(--ty),rgba(255,190,110,.22),rgba(255,150,70,.08)_45%,transparent_72%)]" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-black/90 via-black/35 to-black/15" aria-hidden="true"></div>
+            <div data-stamps class="pointer-events-none absolute inset-0 -z-[5]" aria-hidden="true"></div>
 
-                <p>Destinasi ini terkenal dengan penemuan lukisan dinding gua berupa cap telapak tangan manusia purba dan gambar babi rusa yang diperkirakan berusia lebih dari 40.000 tahun. Selain lukisan, ditemukan pula berbagai artefak batu dan alat serut prasejarah.</p>
+            <div data-hero-content class="relative z-10 mx-auto grid w-full max-w-6xl gap-7 px-5 pb-28 pt-36 sm:px-8 sm:pb-32">
+                <h1 id="judul" class="grid gap-1">
+                    <span data-split class="text-xl font-medium sm:text-3xl">Taman Purbakala</span>
+                    <span data-split class="-ml-1 text-nowrap text-[clamp(3.1rem,13vw,10.5rem)] font-extrabold leading-[.86] tracking-[-.045em]">Leang-Leang</span>
+                </h1>
+                <p data-hero-fade class="max-w-[34ch] font-serif text-xl italic leading-relaxed text-[#f3eee2]/90 sm:text-2xl">Menelusuri jejak peradaban purba dan keindahan karst Maros</p>
 
-                <p class="clear-float">Selain situs gua arkeologi (seperti Gua Pettae dan Gua Pettakere), kawasan ini menyajikan taman rumput hijau asri yang dikelilingi gugusan batu karst bernuansa purba dan aliran sungai jernih.</p>
+                <div data-hero-fade class="flex flex-wrap items-end justify-between gap-x-8 gap-y-6">
+                    <div class="flex flex-wrap gap-3">
+                        <a href="#informasi" data-magnet class="btn btn-primary btn-lg rounded-full">
+                            Jelajahi situs
+                            <svg class="size-5" aria-hidden="true"><use href="#i-arrow"/></svg>
+                        </a>
+                        <a href="#tabel-info" data-magnet class="btn btn-lg rounded-full border-white/25 bg-white/10 text-[#f3eee2] hover:bg-white/20">Lihat tiket dan jam buka</a>
+                    </div>
+                    <p class="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm backdrop-blur" role="status">
+                        <span data-open-dot class="size-2.5 shrink-0 rounded-full bg-success"></span>
+                        <span data-open-text>Memeriksa jam buka…</span>
+                    </p>
+                </div>
             </div>
         </section>
 
-        <!-- 4. Galeri/Foto -->
-        <section id="galeri">
-            <h2>Galeri Destinasi di Leang-Leang</h2>
+        <!-- ========== MARQUEE ========== -->
+        <div data-marquee class="relative z-10 -mt-7 -rotate-1 overflow-hidden bg-primary py-4 text-primary-content shadow-xl" aria-hidden="true">
+            <div data-marquee-track class="flex w-max items-center">
+                <div data-marquee-group class="flex shrink-0 items-center gap-8 pr-8 text-3xl font-extrabold tracking-tight sm:text-5xl">
+                    <span>Gua Pettae</span><svg class="h-8 w-6 shrink-0"><use href="#hand-icon"/></svg>
+                    <span>Gua Pettakere</span><svg class="h-8 w-6 shrink-0"><use href="#hand-icon"/></svg>
+                    <span>Cap telapak tangan</span><svg class="h-8 w-6 shrink-0"><use href="#hand-icon"/></svg>
+                    <span>Babi rusa</span><svg class="h-8 w-6 shrink-0"><use href="#hand-icon"/></svg>
+                    <span>Lebih dari 40.000 tahun</span><svg class="h-8 w-6 shrink-0"><use href="#hand-icon"/></svg>
+                    <span>Karst Maros</span><svg class="h-8 w-6 shrink-0"><use href="#hand-icon"/></svg>
+                    <span>Taman hijau asri</span><svg class="h-8 w-6 shrink-0"><use href="#hand-icon"/></svg>
+                </div>
+            </div>
+        </div>
 
-            <div class="gallery">
-                <figure>
-                    <h4>Interior Gua Pettae</h4>
-                    <img src="assets/images/gua-pettae.png" alt="Pemandangan interior Gua Pettae" style="width: full; height: 300px;">
-                    <figcaption>Keindahan ornamen alami stalaktit dan stalagmit di dalam ruang gua yang dilengkapi dengan jembatan kayu untuk jalur eksplorasi pengunjung.</figcaption>
-                </figure>
+        <!-- ========== 3. INFORMASI UTAMA ========== -->
+        <section id="informasi" class="relative overflow-x-clip bg-base-100 py-28 sm:py-36">
+            <svg data-float data-speed="-18" class="pointer-events-none absolute -right-10 top-24 hidden w-52 rotate-12 text-primary/20 md:block" viewBox="0 0 140 170" aria-hidden="true"><use href="#hand-stencil"/></svg>
+            <svg data-float data-speed="14" class="pointer-events-none absolute -left-12 bottom-32 hidden w-44 -rotate-12 text-secondary/20 md:block" viewBox="0 0 140 170" aria-hidden="true"><use href="#hand-stencil"/></svg>
 
-                <figure>
-                    <h4>Lukisan Telapak Tangan Prasejarah</h4>
-                    <img src="assets/images/tangan-leang-pettae.png" alt="Lukisan telapak purba di Gua Pettae" style="width: full; height: 300px;">
-                    <figcaption>Cap telapak tangan berwarna merah yang diperkirakan berusia puluhan ribu tahun sebagai simbol keberadaan manusia purba.</figcaption>
-                </figure>
+            <div class="relative mx-auto max-w-6xl px-5 sm:px-8">
+                <div class="grid items-end gap-10 lg:grid-cols-12">
+                    <div class="lg:col-span-8">
+                        <span class="badge badge-outline badge-primary badge-lg">Warisan prasejarah</span>
+                        <h2 data-reveal class="mt-6 text-5xl font-extrabold leading-[.95] tracking-tight text-balance sm:text-7xl">Tangan manusia purba masih tercap di dinding gua ini</h2>
+                    </div>
+                    <p data-fade class="font-serif text-lg leading-8 text-base-content/80 lg:col-span-4">Taman Purbakala Leang-Leang merupakan situs cagar budaya prasejarah yang terletak di Kabupaten Maros, Sulawesi Selatan. Kawasan ini berdiri di antara hamparan tebing karst terbesar kedua di dunia, menawarkan kombinasi unik antara wisata edukasi sejarah dan keindahan alam.</p>
+                </div>
 
-                <figure>
-                    <h4>Pemandangan Taman Karst & Batuan Alam</h4>
-                    <img src="assets/images/taman-batu-alam.png" alt="Pemandangan taman dan batuan alam" style="width: full; height: 300px;">
-                    <figcaption>Hamparan batuan karst unik yang dikelilingi taman hijau asri di kawasan cagar budaya Maros.</figcaption>
-                </figure>
+                <p data-scrub class="mt-20 max-w-5xl font-serif text-3xl leading-tight sm:text-5xl sm:leading-[1.12]">Destinasi ini terkenal dengan penemuan lukisan dinding gua berupa cap telapak tangan manusia purba dan gambar babi rusa yang diperkirakan berusia lebih dari 40.000 tahun. Selain lukisan, ditemukan pula berbagai artefak batu dan alat serut prasejarah.</p>
 
-                <figure>
-                    <h4>Lukisan Babi Rusa Prasejarah</h4>
-                    <img src="assets/images/lukisan-babi-rusa.png" alt="Lukisan dinding babi rusa purba" style="width: full; height: 300px;">
-                    <figcaption>Salah satu figuratif hewan tertua di dunia yang terukir jelas di dinding bagian dalam gua.</figcaption>
-                </figure>
+                <div class="mt-24 grid gap-14 lg:grid-cols-12">
+                    <div class="lg:col-span-5">
+                        <p data-fade class="font-serif text-lg leading-8 text-base-content/80">Selain situs gua arkeologi (seperti Gua Pettae dan Gua Pettakere), kawasan ini menyajikan taman rumput hijau asri yang dikelilingi gugusan batu karst bernuansa purba dan aliran sungai jernih.</p>
+                    </div>
+                    <dl class="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+                        <div data-fade class="rounded-2xl border border-base-content/10 bg-base-200 p-6 transition hover:-translate-y-1 hover:border-primary/40">
+                            <span class="grid size-12 place-items-center rounded-full bg-primary/10 text-primary"><svg class="h-6 w-[1.1rem]" viewBox="0 0 100 130" aria-hidden="true"><use href="#hand-icon"/></svg></span>
+                            <dt class="mt-5 text-xl font-bold tracking-tight">Cap telapak tangan</dt>
+                            <dd class="mt-2 font-serif leading-7 text-base-content/75">Lukisan dinding berupa cap telapak tangan manusia purba, berwarna merah.</dd>
+                        </div>
+                        <div data-fade class="rounded-2xl border border-base-content/10 bg-base-200 p-6 transition hover:-translate-y-1 hover:border-primary/40">
+                            <span class="grid size-12 place-items-center rounded-full bg-primary/10 text-primary"><svg class="size-6" aria-hidden="true"><use href="#i-paint"/></svg></span>
+                            <dt class="mt-5 text-xl font-bold tracking-tight">Gambar babi rusa</dt>
+                            <dd class="mt-2 font-serif leading-7 text-base-content/75">Salah satu figuratif hewan tertua di dunia, terukir jelas di dinding bagian dalam gua.</dd>
+                        </div>
+                        <div data-fade class="rounded-2xl border border-base-content/10 bg-base-200 p-6 transition hover:-translate-y-1 hover:border-primary/40">
+                            <span class="grid size-12 place-items-center rounded-full bg-primary/10 text-primary"><svg class="size-6" aria-hidden="true"><use href="#i-mount"/></svg></span>
+                            <dt class="mt-5 text-xl font-bold tracking-tight">Artefak batu dan alat serut</dt>
+                            <dd class="mt-2 font-serif leading-7 text-base-content/75">Peninggalan prasejarah yang ditemukan di kawasan situs.</dd>
+                        </div>
+                        <div data-fade class="rounded-2xl border border-base-content/10 bg-base-200 p-6 transition hover:-translate-y-1 hover:border-primary/40">
+                            <span class="grid size-12 place-items-center rounded-full bg-primary/10 text-primary"><svg class="size-6" aria-hidden="true"><use href="#i-leaf"/></svg></span>
+                            <dt class="mt-5 text-xl font-bold tracking-tight">Taman karst dan sungai</dt>
+                            <dd class="mt-2 font-serif leading-7 text-base-content/75">Padang rumput hijau, gugusan batu karst, dan aliran sungai yang jernih.</dd>
+                        </div>
+                    </dl>
+                </div>
             </div>
         </section>
 
-        <!-- 5. Daftar Aktivitas -->
-        <section id="aktivitas">
-            <h2>Ragam Aktivitas Wisata</h2>
-            <ol>
-                <li><strong>Eksplorasi Gua Arkeologi:</strong> Menelusuri Gua Pettae dan Gua Pettakere untuk melihat langsung lukisan telapak tangan purba serta artefak prasejarah.</li>
-                <li><strong>Wisata Edukasi & Sejarah:</strong> Mempelajari kehidupan manusia purba masa lalu bersama pemandu wisata lokal atau petugas cagar budaya.</li>
-                <li><strong>Piknik & Bersantai di Taman Karst:</strong> Menikmati suasana asri di area padang rumput hijau yang dikelilingi batuan karst yang unik.</li>
-                <li><strong>Fotografi Alam & Budaya:</strong> Mengabadikan pemandangan tebing-tebing batu kapur, lanskap hijau, dan keunikan bentuk gua purba.</li>
-                <li><strong>Menyusuri Sungai Karst:</strong> Berjalan santai di tepi aliran sungai jernih yang melintasi area kawasan taman.</li>
-            </ol>
-        </section>
+        <!-- ========== 4. GALERI: geser horizontal saat scroll ========== -->
+        <section id="galeri" class="relative bg-base-200">
+            <div data-pin class="flex min-h-svh flex-col justify-center overflow-x-clip py-24 md:h-svh md:justify-end md:py-0 md:pb-10 md:pt-28">
+                <div class="mx-auto flex w-full max-w-6xl items-end justify-between gap-6 px-5 sm:px-8">
+                    <div>
+                        <h2 data-reveal class="max-w-2xl text-4xl font-extrabold leading-[.98] tracking-tight text-balance sm:text-5xl">Galeri destinasi di Leang-Leang</h2>
+                        <p class="mt-4 max-w-md font-serif text-base-content/75">Gulir untuk menyusuri lorong. Pilih foto untuk memperbesarnya.</p>
+                    </div>
+                    <p class="hidden text-4xl font-extrabold tabular-nums sm:block" aria-hidden="true"><span data-gal-count>01</span><span class="text-base-content/35"> / 04</span></p>
+                </div>
 
-        <!-- 6. Informasi Lokasi -->
-        <section id="lokasi">
-            <h2>Lokasi & Aksesibilitas</h2>
+                <div data-track class="mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-6 sm:px-8 md:mt-6 md:snap-none md:gap-10 md:overflow-visible md:pl-[max(2rem,calc((100vw-72rem)/2+2rem))] md:pr-[12vw]">
+                    <figure data-photo class="group/f w-[min(78vw,22rem)] shrink-0 snap-center md:w-[clamp(22rem,30vw,28rem)]">
+                        <button type="button" class="relative block h-[46svh] min-h-72 w-full cursor-zoom-in overflow-hidden rounded-t-[7rem] rounded-b-md bg-base-300 md:h-[clamp(12rem,32svh,26rem)] md:min-h-0" aria-label="Perbesar foto: Interior Gua Pettae">
+                            <img src="assets/images/gua-pettae.png" alt="Pemandangan interior Gua Pettae" loading="lazy" decoding="async" class="size-full object-cover transition-transform duration-700 group-hover/f:scale-105">
+                            <span class="absolute inset-0 hidden flex-col items-center justify-center gap-2 bg-base-300 p-6 text-center text-sm text-base-content/70 group-data-[missing]/f:flex"><svg class="size-8" aria-hidden="true"><use href="#i-camera"/></svg>Letakkan foto di assets/images/gua-pettae.jpg</span>
+                        </button>
+                        <figcaption class="mt-4 border-l-2 border-primary pl-4">
+                            <h3 class="text-lg font-bold leading-snug tracking-tight">Interior Gua Pettae</h3>
+                            <p class="mt-1.5 max-w-[38ch] font-serif text-sm leading-relaxed text-base-content/75 md:line-clamp-3">Keindahan ornamen alami stalaktit dan stalagmit di dalam ruang gua yang dilengkapi dengan jembatan kayu untuk jalur eksplorasi pengunjung.</p>
+                        </figcaption>
+                    </figure>
 
-            <p>Taman Arkeologi Leang-Leang ini berjarak sekitar 45 hingga 51 kilometer dari Makassar. Alamat lengkap dan resmi Taman Purbakala Leang-Leang berada di Kelurahan Kalabbirang, Kecamatan Bantimurung, Kabupaten Maros, Sulawesi Selatan 90561.</p>
+                    <figure data-photo class="group/f w-[min(78vw,22rem)] shrink-0 snap-center md:w-[clamp(22rem,30vw,28rem)]">
+                        <button type="button" class="relative block h-[46svh] min-h-72 w-full cursor-zoom-in overflow-hidden rounded-t-[7rem] rounded-b-md bg-base-300 md:h-[clamp(12rem,32svh,26rem)] md:min-h-0" aria-label="Perbesar foto: Lukisan telapak tangan prasejarah">
+                            <img src="assets/images/tangan-leang-pettae.png" alt="Lukisan telapak purba di Gua Pettae" loading="lazy" decoding="async" class="size-full object-cover transition-transform duration-700 group-hover/f:scale-105">
+                            <span class="absolute inset-0 hidden flex-col items-center justify-center gap-2 bg-base-300 p-6 text-center text-sm text-base-content/70 group-data-[missing]/f:flex"><svg class="size-8" aria-hidden="true"><use href="#i-camera"/></svg>Letakkan foto di assets/images/tangan-leang-pettae.jpg</span>
+                        </button>
+                        <figcaption class="mt-4 border-l-2 border-primary pl-4">
+                            <h3 class="text-lg font-bold leading-snug tracking-tight">Lukisan telapak tangan prasejarah</h3>
+                            <p class="mt-1.5 max-w-[38ch] font-serif text-sm leading-relaxed text-base-content/75 md:line-clamp-3">Cap telapak tangan berwarna merah yang diperkirakan berusia puluhan ribu tahun sebagai simbol keberadaan manusia purba.</p>
+                        </figcaption>
+                    </figure>
 
-            <h4>Rute & Transportasi:</h4>
-            <ul>
-                <li><strong>Dari Bandara Sultan Hasanuddin:</strong> Perjalanan darat sekitar 45 menit via Jl. Poros Maros-Bone.</li>
-                <li><strong>Dari Pusat Kota Makassar:</strong> Sekitar 1 - 1.5 jam menggunakan kendaraan roda dua maupun roda empat.</li>
-            </ul>
-        </section>
+                    <figure data-photo class="group/f w-[min(78vw,22rem)] shrink-0 snap-center md:w-[clamp(22rem,30vw,28rem)]">
+                        <button type="button" class="relative block h-[46svh] min-h-72 w-full cursor-zoom-in overflow-hidden rounded-t-[7rem] rounded-b-md bg-base-300 md:h-[clamp(12rem,32svh,26rem)] md:min-h-0" aria-label="Perbesar foto: Pemandangan taman karst dan batuan alam">
+                            <img src="assets/images/taman-batu-alam.png" alt="Pemandangan taman dan batuan alam" loading="lazy" decoding="async" class="size-full object-cover transition-transform duration-700 group-hover/f:scale-105">
+                            <span class="absolute inset-0 hidden flex-col items-center justify-center gap-2 bg-base-300 p-6 text-center text-sm text-base-content/70 group-data-[missing]/f:flex"><svg class="size-8" aria-hidden="true"><use href="#i-camera"/></svg>Letakkan foto di assets/images/taman-batu-alam.jpeg</span>
+                        </button>
+                        <figcaption class="mt-4 border-l-2 border-primary pl-4">
+                            <h3 class="text-lg font-bold leading-snug tracking-tight">Pemandangan taman karst dan batuan alam</h3>
+                            <p class="mt-1.5 max-w-[38ch] font-serif text-sm leading-relaxed text-base-content/75 md:line-clamp-3">Hamparan batuan karst unik yang dikelilingi taman hijau asri di kawasan cagar budaya Maros.</p>
+                        </figcaption>
+                    </figure>
 
-        <!-- 7. Tabel Informasi -->
-        <section id="tabel-info">
-            <h2>Informasi Jam Operasional, Tiket Masuk, dan Parkir</h2>
+                    <figure data-photo class="group/f w-[min(78vw,22rem)] shrink-0 snap-center md:w-[clamp(22rem,30vw,28rem)]">
+                        <button type="button" class="relative block h-[46svh] min-h-72 w-full cursor-zoom-in overflow-hidden rounded-t-[7rem] rounded-b-md bg-base-300 md:h-[clamp(12rem,32svh,26rem)] md:min-h-0" aria-label="Perbesar foto: Lukisan babi rusa prasejarah">
+                            <img src="assets/images/lukisan-babi-rusa.png" alt="Lukisan dinding babi rusa purba" loading="lazy" decoding="async" class="size-full object-cover transition-transform duration-700 group-hover/f:scale-105">
+                            <span class="absolute inset-0 hidden flex-col items-center justify-center gap-2 bg-base-300 p-6 text-center text-sm text-base-content/70 group-data-[missing]/f:flex"><svg class="size-8" aria-hidden="true"><use href="#i-camera"/></svg>Letakkan foto di assets/images/lukisan-babi-rusa.jpg</span>
+                        </button>
+                        <figcaption class="mt-4 border-l-2 border-primary pl-4">
+                            <h3 class="text-lg font-bold leading-snug tracking-tight">Lukisan babi rusa prasejarah</h3>
+                            <p class="mt-1.5 max-w-[38ch] font-serif text-sm leading-relaxed text-base-content/75 md:line-clamp-3">Salah satu figuratif hewan tertua di dunia yang terukir jelas di dinding bagian dalam gua.</p>
+                        </figcaption>
+                    </figure>
+                </div>
 
-            <ol>
-                <li><strong>Jam Operasional</strong></li>
-            </ol>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Hari</th>
-                        <th>Jam Buka</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Senin - Ahad</td>
-                        <td>07.30 - 17.00 WITA</td>
-                    </tr>
-                    <tr>
-                        <td>Hari Libur</td>
-                        <td>07.30 - 17.00 WITA</td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <ol start="2">
-                <li><strong>Tarif Tiket Masuk & Parkir</strong></li>
-            </ol>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Kategori</th>
-                        <th>Jenis Pengunjung/Kendaraan</th>
-                        <th>Tarif</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td rowspan="2">Tiket Masuk</td>
-                        <td>Tiket Masuk Domestik</td>
-                        <td>Rp15.000/orang</td>
-                    </tr>
-                    <tr>
-                        <td>Tiket Masuk Mancanegara</td>
-                        <td>Rp30.000/orang</td>
-                    </tr>
-                    <tr>
-                        <td rowspan="2">Parkir</td>
-                        <td>Motor (roda 2)</td>
-                        <td>Rp5.000</td>
-                    </tr>
-                    <tr>
-                        <td>Mobil (roda 4)</td>
-                        <td>Rp10.000</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-
-        <!-- 8. Multimedia -->
-        <section id="multimedia">
-            <h2>Video Tur Leang-Leang</h2>
-            <p>Keindahan dan keunikan situs prasejarah melalui tayangan video berikut.</p>
-
-            <div class="video-box">
-                <video controls>
-                    <source src="assets/video/leang-leang-tur.mp4" type="video/mp4">
-                </video>
+                <div class="mx-auto mt-4 hidden h-0.5 w-[calc(100%-4rem)] max-w-6xl bg-base-content/15 md:block" aria-hidden="true">
+                    <span data-gal-bar class="block h-full w-full origin-left scale-x-0 bg-primary"></span>
+                </div>
             </div>
         </section>
 
-        <!-- 9. Formulir -->
-        <section id="formulir">
-            <h2>Form Ulasan & Saran Pengunjung</h2>
-            <p>Berikan tanggapan, saran, atau pertanyaan Anda mengenai kunjungan ke Taman Purbakala Leang-Leang.</p>
+        <!-- ========== 5. AKTIVITAS: kartu bertumpuk ========== -->
+        <section id="aktivitas" class="bg-base-100 py-28 sm:py-36">
+            <div class="mx-auto max-w-5xl px-5 sm:px-8">
+                <h2 data-reveal class="max-w-3xl text-5xl font-extrabold leading-[.95] tracking-tight text-balance sm:text-7xl">Ragam aktivitas wisata</h2>
+                <p data-fade class="mt-6 max-w-md font-serif text-lg text-base-content/75">Lima cara menikmati Leang-Leang, dari menelusuri gua sampai bersantai di tepi sungai.</p>
 
-            <form action="#" method="post">
-                <fieldset>
-                    <legend>Ulasan & Saran</legend>
+                <div class="mt-16">
+                    <article data-stack style="--i:0" class="sticky top-[calc(6.5rem+var(--i)*1.25rem)] mb-[18vh] min-h-[22rem] origin-top rounded-3xl bg-secondary p-8 text-secondary-content shadow-2xl sm:p-12">
+                        <div class="grid gap-8 sm:grid-cols-12 sm:items-end">
+                            <div class="sm:col-span-9">
+                                <h3 class="text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">Eksplorasi gua arkeologi</h3>
+                                <p class="mt-5 max-w-xl font-serif text-lg leading-8 opacity-90">Menelusuri Gua Pettae dan Gua Pettakere untuk melihat langsung lukisan telapak tangan purba serta artefak prasejarah.</p>
+                            </div>
+                            <div class="sm:col-span-3 sm:justify-self-end"><span class="grid size-24 place-items-center rounded-full bg-white/15"><svg class="size-12" aria-hidden="true"><use href="#i-torch"/></svg></span></div>
+                        </div>
+                    </article>
 
-                    <label for="nama">Nama Lengkap:</label>
-                    <input type="text" id="nama" name="nama" required>
+                    <article data-stack style="--i:1" class="sticky top-[calc(6.5rem+var(--i)*1.25rem)] mb-[18vh] min-h-[22rem] origin-top rounded-3xl bg-primary p-8 text-primary-content shadow-2xl sm:p-12">
+                        <div class="grid gap-8 sm:grid-cols-12 sm:items-end">
+                            <div class="sm:col-span-9">
+                                <h3 class="text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">Wisata edukasi dan sejarah</h3>
+                                <p class="mt-5 max-w-xl font-serif text-lg leading-8 opacity-90">Mempelajari kehidupan manusia purba masa lalu bersama pemandu wisata lokal atau petugas cagar budaya.</p>
+                            </div>
+                            <div class="sm:col-span-3 sm:justify-self-end"><span class="grid size-24 place-items-center rounded-full bg-white/15"><svg class="size-12" aria-hidden="true"><use href="#i-book"/></svg></span></div>
+                        </div>
+                    </article>
 
-                    <label for="email">Alamat Email:</label>
-                    <input type="email" id="email" name="email">
+                    <article data-stack style="--i:2" class="sticky top-[calc(6.5rem+var(--i)*1.25rem)] mb-[18vh] min-h-[22rem] origin-top rounded-3xl bg-accent p-8 text-accent-content shadow-2xl sm:p-12">
+                        <div class="grid gap-8 sm:grid-cols-12 sm:items-end">
+                            <div class="sm:col-span-9">
+                                <h3 class="text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">Piknik dan bersantai di taman karst</h3>
+                                <p class="mt-5 max-w-xl font-serif text-lg leading-8 opacity-90">Menikmati suasana asri di area padang rumput hijau yang dikelilingi batuan karst yang unik.</p>
+                            </div>
+                            <div class="sm:col-span-3 sm:justify-self-end"><span class="grid size-24 place-items-center rounded-full bg-black/10"><svg class="size-12" aria-hidden="true"><use href="#i-tree"/></svg></span></div>
+                        </div>
+                    </article>
 
-                    <label for="kategori">Kategori Pengunjung:</label>
-                    <select name="kategori" id="kategori">
-                        <option value="domestik">Wisatawan Domestik</option>
-                        <option value="mancanegara">Wisatawan Mancanegara</option>
-                        <option value="pelajar">Mahasiswa / Pelajar</option>
-                    </select>
+                    <article data-stack style="--i:3" class="sticky top-[calc(6.5rem+var(--i)*1.25rem)] mb-[18vh] min-h-[22rem] origin-top rounded-3xl bg-neutral p-8 text-neutral-content shadow-2xl sm:p-12">
+                        <div class="grid gap-8 sm:grid-cols-12 sm:items-end">
+                            <div class="sm:col-span-9">
+                                <h3 class="text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">Fotografi alam dan budaya</h3>
+                                <p class="mt-5 max-w-xl font-serif text-lg leading-8 opacity-90">Mengabadikan pemandangan tebing-tebing batu kapur, lanskap hijau, dan keunikan bentuk gua purba.</p>
+                            </div>
+                            <div class="sm:col-span-3 sm:justify-self-end"><span class="grid size-24 place-items-center rounded-full bg-white/10"><svg class="size-12" aria-hidden="true"><use href="#i-camera"/></svg></span></div>
+                        </div>
+                    </article>
 
-                    <label for="tanggal">Tanggal Kunjungan:</label>
-                    <input type="date" id="tanggal" name="tanggal">
+                    <article data-stack style="--i:4" class="sticky top-[calc(6.5rem+var(--i)*1.25rem)] min-h-[22rem] origin-top rounded-3xl border border-base-content/10 bg-base-300 p-8 shadow-2xl sm:p-12">
+                        <div class="grid gap-8 sm:grid-cols-12 sm:items-end">
+                            <div class="sm:col-span-9">
+                                <h3 class="text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">Menyusuri sungai karst</h3>
+                                <p class="mt-5 max-w-xl font-serif text-lg leading-8 text-base-content/80">Berjalan santai di tepi aliran sungai jernih yang melintasi area kawasan taman.</p>
+                            </div>
+                            <div class="sm:col-span-3 sm:justify-self-end"><span class="grid size-24 place-items-center rounded-full bg-primary/10 text-primary"><svg class="size-12" aria-hidden="true"><use href="#i-foot"/></svg></span></div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
 
-                    <label for="pesan">Pesan Anda:</label>
-                    <textarea name="pesan" id="pesan" rows="4" placeholder="Tulis ulasan atau saran Anda di sini..."></textarea>
+        <!-- ========== 6. LOKASI ========== -->
+        <section id="lokasi" class="bg-neutral py-28 text-neutral-content sm:py-36">
+            <div class="mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-12">
+                <div class="lg:col-span-5">
+                    <h2 data-reveal class="text-5xl font-extrabold leading-[.95] tracking-tight text-balance sm:text-6xl">Lokasi dan aksesibilitas</h2>
+                    <p data-fade class="mt-8 font-serif text-lg leading-8 text-neutral-content/80">Taman Purbakala Leang-Leang berjarak sekitar 45 hingga 51 kilometer dari Makassar.</p>
+                    <p data-fade class="mt-8 text-6xl font-extrabold tracking-tight text-accent sm:text-7xl"><span data-count="45">45</span>-<span data-count="51">51</span> <span class="text-2xl font-semibold text-neutral-content/70">km</span></p>
+                    <address data-fade class="mt-8 flex gap-3 font-serif not-italic leading-7 text-neutral-content/80">
+                        <svg class="mt-1 size-5 shrink-0 text-accent" aria-hidden="true"><use href="#i-pin"/></svg>
+                        <span>Alamat lengkap dan resmi: Kelurahan Kalabbirang, Kecamatan Bantimurung, Kabupaten Maros, Sulawesi Selatan 90561.</span>
+                    </address>
+                    <a data-fade data-magnet class="btn btn-primary mt-8 rounded-full" href="https://www.google.com/maps/search/?api=1&amp;query=Taman+Purbakala+Leang-Leang+Maros" target="_blank" rel="noopener">
+                        Buka di Google Maps
+                        <svg class="size-5" aria-hidden="true"><use href="#i-out"/></svg>
+                    </a>
+                </div>
 
-                    <button type="submit">Kirim Ulasan</button>
-                </fieldset>
-            </form>
+                <div class="lg:col-span-7">
+                    <fieldset>
+                        <legend class="mb-3 font-semibold">Rute dan transportasi, berangkat dari:</legend>
+                        <div class="join flex-wrap">
+                            <input class="btn join-item" type="radio" name="asal" value="bandara" aria-label="Bandara Sultan Hasanuddin" checked>
+                            <input class="btn join-item" type="radio" name="asal" value="kota" aria-label="Pusat Kota Makassar">
+                        </div>
+                    </fieldset>
+
+                    <div class="mt-5 overflow-hidden rounded-3xl bg-base-100 p-5 text-base-content sm:p-7">
+                        <svg viewBox="0 0 640 270" class="block h-auto w-full overflow-visible" role="img" aria-label="Ilustrasi rute dari Makassar menuju Taman Purbakala Leang-Leang">
+                            <g fill="none" stroke-width="1.5" class="stroke-base-content/10">
+                                <ellipse cx="520" cy="80" rx="46" ry="30"/><ellipse cx="520" cy="80" rx="92" ry="60"/><ellipse cx="520" cy="80" rx="150" ry="98"/><ellipse cx="520" cy="80" rx="215" ry="140"/>
+                            </g>
+                            <path id="route-base" pathLength="1" d="M52 214 C150 128 230 262 330 186 S500 58 584 86" class="fill-none stroke-base-content/35 stroke-[3] [stroke-dasharray:.004_.016] [stroke-linecap:round]"/>
+                            <path id="route-live" pathLength="1" d="M52 214 C150 128 230 262 330 186 S500 58 584 86" class="fill-none stroke-primary stroke-[5] [stroke-linecap:round]" style="stroke-dasharray:0 2"/>
+                            <g id="node-kota" class="group/n">
+                                <circle r="9" class="fill-base-100 stroke-base-content/60 stroke-[3] transition-colors group-data-[active=true]/n:fill-primary group-data-[active=true]/n:stroke-primary"/>
+                                <text y="-36" dx="-28" class="fill-base-content/65 text-[15px] font-semibold transition-colors group-data-[active=true]/n:fill-base-content">Pusat Kota Makassar</text>
+                            </g>
+                            <g id="node-bandara" class="group/n" data-active="true">
+                                <circle r="9" class="fill-base-100 stroke-base-content/60 stroke-[3] transition-colors group-data-[active=true]/n:fill-primary group-data-[active=true]/n:stroke-primary"/>
+                                <text y="36" text-anchor="middle" class="fill-base-content/65 text-[15px] font-semibold transition-colors group-data-[active=true]/n:fill-base-content">Bandara Sultan Hasanuddin</text>
+                            </g>
+                            <g id="node-tujuan" class="group/n" data-active="true">
+                                <circle r="11" class="fill-primary stroke-primary stroke-[3]"/>
+                                <text y="-22" dx="14" text-anchor="end" class="fill-base-content text-[15px] font-semibold">Leang-Leang</text>
+                            </g>
+                        </svg>
+
+                        <div class="mt-4 flex flex-wrap items-baseline gap-x-6 gap-y-2" aria-live="polite">
+                            <p class="text-5xl font-extrabold leading-none tracking-tight sm:text-6xl"><span class="text-base font-medium tracking-normal text-base-content/65">sekitar </span><span id="route-time">45 menit</span></p>
+                            <p id="route-via" class="max-w-[34ch] font-serif leading-relaxed text-base-content/80">Perjalanan darat via Jl. Poros Maros-Bone.</p>
+                        </div>
+
+                        <ul class="mt-6 flex flex-wrap gap-4 border-t border-base-content/10 pt-5 text-sm text-base-content/75">
+                            <li class="flex items-center gap-2"><svg class="size-5 text-primary" aria-hidden="true"><use href="#i-plane"/></svg>Dari bandara</li>
+                            <li class="flex items-center gap-2"><svg class="size-5 text-primary" aria-hidden="true"><use href="#i-car"/></svg>Mobil</li>
+                            <li class="flex items-center gap-2"><svg class="size-5 text-primary" aria-hidden="true"><use href="#i-bike"/></svg>Motor</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 7. TABEL INFORMASI ========== -->
+        <section id="tabel-info" class="bg-base-100 py-28 sm:py-36">
+            <div class="mx-auto max-w-6xl px-5 sm:px-8">
+                <h2 data-reveal class="max-w-4xl text-5xl font-extrabold leading-[.95] tracking-tight text-balance sm:text-7xl">Jam operasional, tiket masuk, dan parkir</h2>
+
+                <div class="mt-16 grid gap-14 lg:grid-cols-12">
+                    <div class="min-w-0 space-y-14 lg:col-span-7">
+                        <div data-fade>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <h3 class="flex items-center gap-2.5 text-2xl font-bold tracking-tight"><svg class="size-6 text-primary" aria-hidden="true"><use href="#i-clock"/></svg>Jam operasional</h3>
+                                <span id="open-badge" class="badge badge-soft badge-lg" role="status"><span data-open-text>Memeriksa…</span></span>
+                            </div>
+                            <div class="mt-5 overflow-x-auto rounded-2xl border border-base-content/10">
+                                <table class="table">
+                                    <caption class="sr-only">Jam operasional Taman Purbakala Leang-Leang</caption>
+                                    <thead class="bg-base-200"><tr><th scope="col">Hari</th><th scope="col">Jam buka</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>Senin - Ahad</td><td>07.30 - 17.00 WITA</td></tr>
+                                        <tr><td>Hari libur</td><td>07.30 - 17.00 WITA</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div data-fade>
+                            <h3 class="flex items-center gap-2.5 text-2xl font-bold tracking-tight"><svg class="size-6 text-primary" aria-hidden="true"><use href="#i-ticket"/></svg>Tarif tiket masuk dan parkir</h3>
+                            <div class="mt-5 overflow-x-auto rounded-2xl border border-base-content/10">
+                                <table class="table">
+                                    <caption class="sr-only">Tarif tiket masuk dan parkir</caption>
+                                    <thead class="bg-base-200"><tr><th scope="col">Kategori</th><th scope="col">Jenis pengunjung atau kendaraan</th><th scope="col" class="text-end">Tarif</th></tr></thead>
+                                    <tbody>
+                                        <tr><th scope="rowgroup" rowspan="2" class="border-r border-base-content/10 align-top">Tiket masuk</th><td>Tiket masuk domestik</td><td class="text-end">Rp15.000/orang</td></tr>
+                                        <tr><td>Tiket masuk mancanegara</td><td class="text-end">Rp30.000/orang</td></tr>
+                                        <tr><th scope="rowgroup" rowspan="2" class="border-r border-base-content/10 align-top">Parkir</th><td>Motor (roda 2)</td><td class="text-end">Rp5.000</td></tr>
+                                        <tr><td>Mobil (roda 4)</td><td class="text-end">Rp10.000</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kalkulator berbentuk tiket -->
+                    <aside data-fade class="min-w-0 lg:col-span-5" aria-labelledby="hitung">
+                        <div id="calc" class="relative rounded-3xl bg-base-200 shadow-xl lg:sticky lg:top-28">
+                            <div class="p-7">
+                                <h3 id="hitung" class="text-2xl font-bold tracking-tight">Hitung biaya kunjungan</h3>
+                                <p class="mt-1.5 text-sm text-base-content/65">Atur jumlah, total mengikuti tarif di tabel.</p>
+
+                                <div class="mt-4 divide-y divide-base-content/10">
+                                    <div class="calc-row flex items-center justify-between gap-4 py-3.5" data-price="15000" data-default="1">
+                                        <div><p class="font-semibold">Tiket domestik</p><p class="text-sm text-base-content/65">Rp15.000/orang</p></div>
+                                        <div class="flex items-center gap-1.5">
+                                            <button type="button" class="btn btn-circle btn-outline size-11" data-step="-1" aria-label="Kurangi tiket domestik"><svg class="size-5" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                                            <output class="stepper-val min-w-[2.4ch] text-center text-xl font-bold tabular-nums" aria-label="Jumlah tiket domestik">1</output>
+                                            <button type="button" class="btn btn-circle btn-outline size-11" data-step="1" aria-label="Tambah tiket domestik"><svg class="size-5" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                                        </div>
+                                    </div>
+                                    <div class="calc-row flex items-center justify-between gap-4 py-3.5" data-price="30000" data-default="0">
+                                        <div><p class="font-semibold">Tiket mancanegara</p><p class="text-sm text-base-content/65">Rp30.000/orang</p></div>
+                                        <div class="flex items-center gap-1.5">
+                                            <button type="button" class="btn btn-circle btn-outline size-11" data-step="-1" aria-label="Kurangi tiket mancanegara"><svg class="size-5" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                                            <output class="stepper-val min-w-[2.4ch] text-center text-xl font-bold tabular-nums" aria-label="Jumlah tiket mancanegara">0</output>
+                                            <button type="button" class="btn btn-circle btn-outline size-11" data-step="1" aria-label="Tambah tiket mancanegara"><svg class="size-5" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                                        </div>
+                                    </div>
+                                    <div class="calc-row flex items-center justify-between gap-4 py-3.5" data-price="5000" data-default="0">
+                                        <div><p class="font-semibold">Parkir motor</p><p class="text-sm text-base-content/65">Rp5.000</p></div>
+                                        <div class="flex items-center gap-1.5">
+                                            <button type="button" class="btn btn-circle btn-outline size-11" data-step="-1" aria-label="Kurangi parkir motor"><svg class="size-5" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                                            <output class="stepper-val min-w-[2.4ch] text-center text-xl font-bold tabular-nums" aria-label="Jumlah motor">0</output>
+                                            <button type="button" class="btn btn-circle btn-outline size-11" data-step="1" aria-label="Tambah parkir motor"><svg class="size-5" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                                        </div>
+                                    </div>
+                                    <div class="calc-row flex items-center justify-between gap-4 py-3.5" data-price="10000" data-default="0">
+                                        <div><p class="font-semibold">Parkir mobil</p><p class="text-sm text-base-content/65">Rp10.000</p></div>
+                                        <div class="flex items-center gap-1.5">
+                                            <button type="button" class="btn btn-circle btn-outline size-11" data-step="-1" aria-label="Kurangi parkir mobil"><svg class="size-5" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                                            <output class="stepper-val min-w-[2.4ch] text-center text-xl font-bold tabular-nums" aria-label="Jumlah mobil">0</output>
+                                            <button type="button" class="btn btn-circle btn-outline size-11" data-step="1" aria-label="Tambah parkir mobil"><svg class="size-5" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="relative" aria-hidden="true">
+                                <span class="absolute -left-3 -top-3 size-6 rounded-full bg-base-100"></span>
+                                <span class="absolute -right-3 -top-3 size-6 rounded-full bg-base-100"></span>
+                                <div class="mx-6 border-t-2 border-dashed border-base-content/25"></div>
+                            </div>
+
+                            <div class="flex items-end justify-between gap-4 p-7 pt-6">
+                                <div>
+                                    <p class="font-semibold text-base-content/70">Total</p>
+                                    <button type="button" class="btn btn-ghost btn-xs -ml-2 mt-1" id="calc-reset">Atur ulang</button>
+                                </div>
+                                <output id="total" class="text-4xl font-extrabold tracking-tight tabular-nums sm:text-5xl" aria-live="polite">Rp15.000</output>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 8. MULTIMEDIA ========== -->
+        <section id="multimedia" class="relative overflow-x-clip bg-neutral py-28 text-neutral-content sm:py-36">
+            <svg data-float data-speed="-16" class="pointer-events-none absolute -left-16 bottom-0 w-80 -rotate-[18deg] text-primary/20" viewBox="0 0 140 170" aria-hidden="true"><use href="#hand-stencil"/></svg>
+            <svg data-float data-speed="12" class="pointer-events-none absolute right-[6%] top-10 hidden w-48 rotate-[14deg] text-accent/20 md:block" viewBox="0 0 140 170" aria-hidden="true"><use href="#hand-stencil"/></svg>
+
+            <div class="relative mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-12">
+                <div class="lg:col-span-6">
+                    <h2 data-reveal class="text-5xl font-extrabold leading-[.95] tracking-tight text-balance sm:text-7xl">Video tur Leang-Leang</h2>
+                    <p data-fade class="mt-8 max-w-md font-serif text-lg leading-8 text-neutral-content/80">Lihat keindahan dan keunikan situs prasejarah ini lewat tayangan video berikut.</p>
+                </div>
+
+                <div class="flex justify-center lg:col-span-6">
+                    <div id="phone" class="group/p relative aspect-[9/16] w-[min(19rem,78vw)] rounded-[2.4rem] border-2 border-white/25 bg-black p-2 shadow-2xl shadow-black/60">
+                        <video id="tour" controls playsinline preload="metadata" class="block size-full rounded-[1.85rem] bg-black object-contain">
+                            <source src="assets/video/leang-leang-tur.mp4" type="video/mp4">
+                            Browser Anda tidak mendukung pemutar video.
+                        </video>
+                        <button type="button" id="play-btn" class="absolute inset-2 grid place-items-center rounded-[1.85rem] bg-black/35 group-data-[playing]/p:hidden group-data-[missing]/p:hidden" aria-label="Putar video tur Leang-Leang">
+                            <span class="grid size-20 place-items-center rounded-full bg-primary pl-1 text-primary-content transition-transform duration-300 hover:scale-110"><svg class="size-8" aria-hidden="true"><use href="#i-play"/></svg></span>
+                        </button>
+                        <p class="absolute inset-2 hidden items-center justify-center rounded-[1.85rem] bg-black p-8 text-center text-sm leading-relaxed text-neutral-content/80 group-data-[missing]/p:flex">Video belum ditemukan. Letakkan leang-leang-tur.mp4 di folder assets/videos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 9. FORMULIR ========== -->
+        <section id="formulir" class="bg-base-100 py-28 sm:py-36">
+            <div class="mx-auto grid max-w-6xl gap-14 px-5 sm:px-8 lg:grid-cols-12">
+                <div class="lg:col-span-5">
+                    <h2 data-reveal class="text-5xl font-extrabold leading-[.95] tracking-tight text-balance sm:text-6xl">Form ulasan dan saran pengunjung</h2>
+                    <p data-fade class="mt-8 max-w-sm font-serif text-lg leading-8 text-base-content/80">Berikan tanggapan, saran, atau pertanyaan Anda mengenai kunjungan ke Taman Purbakala Leang-Leang.</p>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <!-- Form ini belum terhubung ke server. Sambungkan action atau fetch ke backend Anda. -->
+                    <form id="ulasan" action="#" method="post" novalidate class="rounded-3xl border border-base-content/10 bg-base-200 p-6 sm:p-9">
+                        <fieldset>
+                            <legend class="sr-only">Ulasan dan saran</legend>
+                            <div class="grid gap-x-5 gap-y-6 sm:grid-cols-2">
+                                <div class="sm:col-span-2">
+                                    <label class="mb-2 block font-semibold" for="nama">Nama lengkap</label>
+                                    <input class="peer input h-12 w-full aria-[invalid=true]:border-error" type="text" id="nama" name="nama" autocomplete="name" required>
+                                    <p class="mt-1.5 hidden text-sm text-error peer-aria-[invalid=true]:block">Isi nama lengkap Anda.</p>
+                                </div>
+
+                                <div>
+                                    <label class="mb-2 block font-semibold" for="email">Alamat email <span class="font-normal text-base-content/60">(opsional)</span></label>
+                                    <input class="peer input h-12 w-full aria-[invalid=true]:border-error" type="email" id="email" name="email" autocomplete="email" placeholder="nama@email.com">
+                                    <p class="mt-1.5 hidden text-sm text-error peer-aria-[invalid=true]:block">Format email belum benar, contoh: nama@email.com.</p>
+                                </div>
+
+                                <div>
+                                    <label class="mb-2 block font-semibold" for="kategori">Kategori pengunjung</label>
+                                    <select class="select h-12 w-full" name="kategori" id="kategori">
+                                        <option value="domestik">Wisatawan domestik</option>
+                                        <option value="mancanegara">Wisatawan mancanegara</option>
+                                        <option value="pelajar">Mahasiswa / pelajar</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="mb-2 block font-semibold" for="tanggal">Tanggal kunjungan</label>
+                                    <input class="input h-12 w-full" type="date" id="tanggal" name="tanggal">
+                                </div>
+
+                                <div>
+                                    <span class="mb-2 block font-semibold" id="rating-label">Kesan kunjungan <span class="font-normal text-base-content/60">(opsional)</span></span>
+                                    <div class="rating gap-1.5" role="radiogroup" aria-labelledby="rating-label">
+                                        <input type="radio" name="rating" class="mask h-10 w-8 bg-primary [mask-image:var(--hand-mask)]" value="1" aria-label="1 cap tangan">
+                                        <input type="radio" name="rating" class="mask h-10 w-8 bg-primary [mask-image:var(--hand-mask)]" value="2" aria-label="2 cap tangan">
+                                        <input type="radio" name="rating" class="mask h-10 w-8 bg-primary [mask-image:var(--hand-mask)]" value="3" aria-label="3 cap tangan">
+                                        <input type="radio" name="rating" class="mask h-10 w-8 bg-primary [mask-image:var(--hand-mask)]" value="4" aria-label="4 cap tangan">
+                                        <input type="radio" name="rating" class="mask h-10 w-8 bg-primary [mask-image:var(--hand-mask)]" value="5" aria-label="5 cap tangan">
+                                    </div>
+                                </div>
+
+                                <div class="sm:col-span-2">
+                                    <label class="mb-2 block font-semibold" for="pesan">Pesan Anda</label>
+                                    <textarea class="textarea w-full" name="pesan" id="pesan" rows="5" maxlength="500" placeholder="Tulis ulasan atau saran Anda di sini..."></textarea>
+                                    <p id="hitung-pesan" class="mt-1.5 text-end text-xs tabular-nums text-base-content/60" aria-hidden="true">0/500</p>
+                                </div>
+                            </div>
+
+                            <button type="submit" data-magnet class="btn btn-primary btn-lg mt-7 rounded-full">
+                                Kirim ulasan
+                                <svg class="size-5" aria-hidden="true"><use href="#i-arrow"/></svg>
+                            </button>
+                        </fieldset>
+                    </form>
+
+                    <div id="sukses" role="status" tabindex="-1" hidden class="grid justify-items-center gap-3 rounded-3xl border border-dashed border-base-content/30 px-6 py-14 text-center">
+                        <svg id="sukses-cap" class="w-28 overflow-visible text-primary" viewBox="0 0 140 170" aria-hidden="true"><use href="#hand-stencil"/></svg>
+                        <h3 class="text-3xl font-bold tracking-tight">Terima kasih, <span id="sukses-nama"></span></h3>
+                        <p class="font-serif text-lg text-base-content/75">Ulasan Anda sudah dikirim.</p>
+                        <button type="button" class="btn btn-outline mt-4 rounded-full" id="tulis-lagi">Tulis ulasan lain</button>
+                    </div>
+                </div>
+            </div>
         </section>
     </main>
 
-    <!-- 10. Footer -->
-    <footer>
-        <h4>Hubungi Kami:</h4>
-        <ul>
-            <li>Email : <a href="mailto:info@leangleang-maros.go.id">info@leangleang-maros.go.id</a></li>
-            <li>Instagram : <a href="https://www.instagram.com/leangleang.heritage/" target="_blank">@leangleang.heritage</a></li>
-        </ul>
+    <!-- ========== 10. FOOTER ========== -->
+    <footer class="bg-neutral text-neutral-content">
+        <div class="mx-auto max-w-6xl px-5 pt-20 sm:px-8 sm:pt-28">
+            <div class="grid gap-14 lg:grid-cols-12">
+                <div class="lg:col-span-5">
+                    <h2 class="max-w-md text-4xl font-extrabold leading-[1.02] tracking-tight text-balance sm:text-5xl">Siap menyusuri gua dan karst Maros?</h2>
+                    <div class="mt-8 flex flex-wrap gap-3">
+                        <a href="#tabel-info" class="btn btn-primary rounded-full">Lihat tiket dan jam buka</a>
+                        <a href="https://www.google.com/maps/search/?api=1&amp;query=Taman+Purbakala+Leang-Leang+Maros" target="_blank" rel="noopener" class="btn btn-outline rounded-full border-white/25 text-neutral-content hover:bg-white/10">
+                            Petunjuk arah
+                            <svg class="size-5" aria-hidden="true"><use href="#i-out"/></svg>
+                        </a>
+                    </div>
+                </div>
 
-        <p>&copy; 2026 Taman Purbakala Leang-Leang. All rights reserved.</p>
-        <p><strong>Disusun oleh:</strong> Muhammad Rayyan Izdihar (H071251089) - Sistem Informasi Universitas Hasanuddin</p>
+                <nav class="lg:col-span-2" aria-label="Pintasan bagian">
+                    <h3 class="font-semibold text-neutral-content/60">Jelajahi</h3>
+                    <ul class="mt-4 grid gap-2.5">
+                        <li><a class="transition-colors hover:text-accent" href="#informasi">Tentang</a></li>
+                        <li><a class="transition-colors hover:text-accent" href="#galeri">Galeri</a></li>
+                        <li><a class="transition-colors hover:text-accent" href="#aktivitas">Aktivitas</a></li>
+                        <li><a class="transition-colors hover:text-accent" href="#lokasi">Lokasi</a></li>
+                        <li><a class="transition-colors hover:text-accent" href="#formulir">Ulasan</a></li>
+                    </ul>
+                </nav>
+
+                <div class="lg:col-span-2">
+                    <h3 class="font-semibold text-neutral-content/60">Kunjungan</h3>
+                    <ul class="mt-4 grid gap-3 text-sm leading-relaxed">
+                        <li class="flex gap-2.5"><svg class="mt-0.5 size-5 shrink-0 text-accent" aria-hidden="true"><use href="#i-clock"/></svg><span>Setiap hari, termasuk hari libur<br>07.30 - 17.00 WITA</span></li>
+                        <li class="flex gap-2.5"><svg class="mt-0.5 size-5 shrink-0 text-accent" aria-hidden="true"><use href="#i-ticket"/></svg><span>Tiket mulai Rp15.000/orang</span></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-3">
+                    <h3 class="font-semibold text-neutral-content/60">Hubungi kami</h3>
+                    <ul class="mt-4 grid gap-3">
+                        <li><a class="inline-flex items-center gap-2.5 transition-colors hover:text-accent" href="mailto:info@leangleang-maros.go.id"><svg class="size-5 text-accent" aria-hidden="true"><use href="#i-mail"/></svg>info@leangleang-maros.go.id</a></li>
+                        <li><a class="inline-flex items-center gap-2.5 transition-colors hover:text-accent" href="https://www.instagram.com/leangleang.heritage/" target="_blank" rel="noopener"><svg class="size-5 text-accent" aria-hidden="true"><use href="#i-insta"/></svg>@leangleang.heritage</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div data-wordmark class="mb-12 mt-20 select-none text-nowrap text-center text-[clamp(3rem,13vw,10.5rem)] font-extrabold leading-[.85] tracking-[-.05em] text-neutral-content" aria-hidden="true">Leang-Leang</div>
+
+            <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-t border-white/15 py-8 text-sm text-neutral-content/70">
+                <p>&copy; 2026 Taman Purbakala Leang-Leang. All rights reserved.</p>
+                <button type="button" id="to-top" class="btn btn-outline btn-sm rounded-full border-white/25 text-neutral-content hover:bg-white/10">
+                    Kembali ke atas
+                    <svg class="size-4" aria-hidden="true"><use href="#i-up"/></svg>
+                </button>
+            </div>
+        </div>
     </footer>
+
+    <!-- Lightbox galeri -->
+    <dialog id="lightbox" data-lenis-prevent class="modal" aria-labelledby="lb-title">
+        <div class="modal-box w-[min(64rem,96vw)] max-w-none overflow-hidden rounded-2xl bg-base-100 p-0">
+            <form method="dialog"><button class="btn btn-circle btn-sm absolute right-3 top-3 z-10" aria-label="Tutup foto"><svg class="size-4" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+            <div class="relative grid min-h-56 place-items-center bg-black">
+                <img id="lb-img" alt="" class="block max-h-[70vh] w-full object-contain">
+                <p id="lb-missing" hidden class="p-16 text-center text-neutral-content/80"></p>
+                <button type="button" id="lb-prev" class="btn btn-circle absolute left-3 top-1/2 -translate-y-1/2" aria-label="Foto sebelumnya"><svg class="size-5 rotate-180" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                <button type="button" id="lb-next" class="btn btn-circle absolute right-3 top-1/2 -translate-y-1/2" aria-label="Foto berikutnya"><svg class="size-5" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+            <div class="px-6 pb-7 pt-5">
+                <h3 id="lb-title" class="text-xl font-bold tracking-tight"></h3>
+                <p id="lb-desc" class="mt-1.5 max-w-[60ch] font-serif leading-relaxed text-base-content/80"></p>
+            </div>
+        </div>
+        <form method="dialog" class="modal-backdrop"><button aria-label="Tutup">tutup</button></form>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>

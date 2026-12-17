@@ -1,0 +1,96 @@
+/* =====================================================================
+   Tema daisyUI "siang" (terang, bawaan) dan "gua" (gelap).
+   Hanya token warna/radius + aturan wajib Lenis. Semua gaya lain
+   ditulis sebagai class Tailwind/daisyUI langsung di index.html.
+   ===================================================================== */
+
+[data-theme="siang"] {
+    color-scheme: light;
+    --color-base-100: oklch(0.965 0.009 100);
+    --color-base-200: oklch(0.935 0.012 100);
+    --color-base-300: oklch(0.89 0.016 100);
+    --color-base-content: oklch(0.24 0.03 150);
+    --color-primary: oklch(0.5 0.14 35);
+    --color-primary-content: oklch(0.97 0.01 60);
+    --color-secondary: oklch(0.4 0.07 160);
+    --color-secondary-content: oklch(0.96 0.01 150);
+    --color-accent: oklch(0.78 0.13 82);
+    --color-accent-content: oklch(0.24 0.04 80);
+    --color-neutral: oklch(0.23 0.03 160);
+    --color-neutral-content: oklch(0.93 0.015 100);
+    --color-info: oklch(0.55 0.12 235);
+    --color-info-content: oklch(0.97 0.01 235);
+    --color-success: oklch(0.5 0.13 150);
+    --color-success-content: oklch(0.97 0.01 150);
+    --color-warning: oklch(0.7 0.14 80);
+    --color-warning-content: oklch(0.22 0.05 80);
+    --color-error: oklch(0.55 0.2 25);
+    --color-error-content: oklch(0.97 0.01 25);
+    --radius-selector: 0.25rem;
+    --radius-field: 0.5rem;
+    --radius-box: 0.75rem;
+    --size-selector: 0.25rem;
+    --size-field: 0.25rem;
+    --border: 1px;
+    --depth: 0;
+    --noise: 0;
+}
+
+[data-theme="gua"] {
+    color-scheme: dark;
+    --color-base-100: oklch(0.21 0.02 160);
+    --color-base-200: oklch(0.18 0.018 160);
+    --color-base-300: oklch(0.15 0.015 160);
+    --color-base-content: oklch(0.93 0.015 100);
+    --color-primary: oklch(0.68 0.14 38);
+    --color-primary-content: oklch(0.17 0.03 40);
+    --color-secondary: oklch(0.74 0.09 155);
+    --color-secondary-content: oklch(0.19 0.03 155);
+    --color-accent: oklch(0.8 0.13 82);
+    --color-accent-content: oklch(0.24 0.04 80);
+    --color-neutral: oklch(0.13 0.02 160);
+    --color-neutral-content: oklch(0.92 0.015 100);
+    --color-info: oklch(0.76 0.1 230);
+    --color-info-content: oklch(0.2 0.04 230);
+    --color-success: oklch(0.78 0.15 150);
+    --color-success-content: oklch(0.2 0.05 150);
+    --color-warning: oklch(0.83 0.14 80);
+    --color-warning-content: oklch(0.22 0.05 80);
+    --color-error: oklch(0.68 0.2 25);
+    --color-error-content: oklch(0.16 0.04 25);
+    --radius-selector: 0.25rem;
+    --radius-field: 0.5rem;
+    --radius-box: 0.75rem;
+    --size-selector: 0.25rem;
+    --size-field: 0.25rem;
+    --border: 1px;
+    --depth: 0;
+    --noise: 0;
+}
+
+:root {
+    /* Bentuk cap tangan, dipakai sebagai mask (rating dan ikon) */
+    --hand-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 130'%3E%3Crect x='26' y='60' width='50' height='56' rx='22'/%3E%3Cg fill='none' stroke='%23000' stroke-width='11' stroke-linecap='round'%3E%3Cpath d='M38 66L34 20M51 64L51 8M64 66L68 18M75 76L91 44M28 88L5 62'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Aturan wajib Lenis (smooth scroll) */
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+    overflow: clip;
+}
+
+.lenis.lenis-scrolling iframe {
+    pointer-events: none;
+}
