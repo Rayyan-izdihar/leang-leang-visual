@@ -58,10 +58,32 @@
             btn.setAttribute('aria-label', dark ? 'Ganti ke tema terang' : 'Ganti ke tema gelap');
             if (meta) meta.setAttribute('content', dark ? '#0f1816' : '#120d0a');
         };
+        
+        let busy = false;
         btn.addEventListener('click', () => {
-            root.dataset.theme = root.dataset.theme === 'gua' ? 'siang' : 'gua';
-            try { localStorage.setItem('leang-theme', root.dataset.theme); } catch (e) {}
-            sync();
+            const next = root.dataset.theme === 'gua' ? 'siang' : 'gua';
+            const apply = () => {
+                root.dataset.theme = next;
+                try { localStorage.setItem('leang-theme', next); } catch (e) {}
+                sync();
+            };
+            if (busy || reduce || typeof document.startViewTransition !== 'function') { apply(); return; }
+
+            // Lingkaran melebar dari tombol sampai sudut layar terjauh
+            const r = btn.getBoundingClientRect();
+            const x = r.left + r.width / 2;
+            const y = r.top + r.height / 2;
+            const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+            busy = true;
+            const vt = document.startViewTransition(apply);
+            vt.ready.then(() => {
+                root.animate(
+                    { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+                    { duration: 700, easing: 'cubic-bezier(.65, 0, .35, 1)', pseudoElement: '::view-transition-new(root)' }
+                );
+            }).catch(() => {});
+            vt.finished.finally(() => { busy = false; });
         });
         sync();
     })();
@@ -294,7 +316,7 @@
         });
     })();
 
-    /* ---------- Marquee yang bereaksi pada kecepatan scroll ---------- */
+    /* ---------- Marquee: jalan terus ke kiri ---------- */
     if (motion) {
         $$('[data-marquee]').forEach((root) => {
             const track = $('[data-marquee-track]', root);
@@ -302,24 +324,13 @@
             const clone = group.cloneNode(true);
             clone.removeAttribute('data-marquee-group');
             track.appendChild(clone);
-            const tween = gsap.to(track, { xPercent: -50, duration: 28, ease: 'none', repeat: -1 });
-            if (reduce) { tween.pause(); return; }
-            let ts = 1;
-            let target = 1;
-            ScrollTrigger.create({
-                start: 0,
-                end: 'max',
-                onUpdate: (self) => {
-                    const boost = Math.min(1 + Math.abs(self.getVelocity()) / 350, 6);
-                    target = (self.direction === 1 ? 1 : -1) * boost;
-                },
+            const tween = gsap.fromTo(track, { xPercent: 0 }, {
+                xPercent: -50,
+                duration: 28,
+                ease: 'none',
+                repeat: -1,
             });
-            gsap.ticker.add(() => {
-                const base = target > 0 ? 1 : -1;
-                target += (base - target) * 0.05;
-                ts += (target - ts) * 0.15;
-                tween.timeScale(ts);
-            });
+            if (reduce) tween.pause();
         });
     }
 
@@ -483,10 +494,13 @@
         cards.forEach((card, i) => {
             const next = cards[i + 1];
             if (!next) return;
-            gsap.to(card, {
-                scale: 0.93, filter: 'brightness(0.75)', ease: 'none',
-                scrollTrigger: { trigger: next, start: 'top 85%', end: 'top 30%', scrub: true },
-            });
+            const shade = document.createElement('span');
+            shade.setAttribute('aria-hidden', 'true');
+            shade.style.cssText = 'position:absolute;inset:0;border-radius:inherit;background:#000;opacity:0;pointer-events:none';
+            card.appendChild(shade);
+            const trigger = { trigger: next, start: 'top 85%', end: 'top 30%', scrub: true };
+            gsap.to(card, { scale: 0.93, ease: 'none', scrollTrigger: trigger });
+            gsap.to(shade, { opacity: 0.25, ease: 'none', scrollTrigger: trigger });
         });
     }
 
