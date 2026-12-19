@@ -124,6 +124,93 @@
         }
     }
 
+    /* ---------- Layar loading: cap tangan dicap, lalu terbuka seperti cahaya ---------- */
+    let playIntro = () => {};
+    (() => {
+        const root = document.documentElement;
+        const loader = $('#loader');
+        if (!loader || !root.classList.contains('has-loader')) return;
+
+        const hand = $('[data-loader="hand"]', loader);
+        const glow = $('[data-loader="glow"]', loader);
+        const name = $('[data-loader="name"]', loader);
+        const bar = $('[data-loader="bar"]', loader);
+        const skip = $('[data-loader="skip"]', loader);
+        const MIN = reduce ? 700 : 1700;
+        const MAX = 5000;
+        const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+        let done = false;
+        let pulse = null;
+
+        const finish = () => {
+            root.classList.remove('has-loader');
+            if (motion) ScrollTrigger.refresh();
+            playIntro();
+        };
+
+        const onKey = (e) => { if (e.key === 'Escape') open(); };
+
+        function open() {
+            if (done) return;
+            done = true;
+            removeEventListener('keydown', onKey);
+            if (pulse) pulse.kill();
+
+            if (!motion) { finish(); return; }
+            if (reduce) {
+                gsap.to(loader, { opacity: 0, duration: 0.3, onComplete: finish });
+                return;
+            }
+
+            // Garis penuh, teks memudar, lalu lubang cahaya melebar dari cap tangan
+            gsap.to(bar, { scaleX: 1, duration: 0.25, ease: 'power1.out' });
+            gsap.to($$('[data-loader="name"], [data-loader="track"], [data-loader="skip"]', loader), { opacity: 0, duration: 0.35, delay: 0.25 });
+
+            const r = hand.getBoundingClientRect();
+            const cx = r.left + r.width / 2;
+            const cy = r.top + r.height / 2;
+            const max = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) + 4;
+            const hole = { r: 0 };
+            const mask = `radial-gradient(circle at ${cx}px ${cy}px, transparent var(--r), #000 calc(var(--r) + 1px))`;
+            loader.style.setProperty('--r', '0px');
+            loader.style.webkitMaskImage = mask;
+            loader.style.maskImage = mask;
+
+            gsap.to(hole, {
+                r: max, duration: 1.1, delay: 0.3, ease: 'power2.in',
+                onUpdate: () => loader.style.setProperty('--r', hole.r.toFixed(1) + 'px'),
+                onComplete: finish,
+            });
+            gsap.delayedCall(0.6, playIntro);
+        }
+
+        // Muncul sekali masuk: cap tangan dicap, lalu menyala pelan
+        if (motion && !reduce) {
+            gsap.timeline({ defaults: { ease: 'power2.out' } })
+                .to(glow, { opacity: 1, duration: 1.2 }, 0)
+                .fromTo(hand, { opacity: 0, scale: 1.14 }, { opacity: 1, scale: 1, duration: 0.8 }, 0.15)
+                .to(name, { opacity: 1, duration: 0.7 }, 0.6)
+                .to(skip, { opacity: 1, duration: 0.6 }, 0.5);
+            pulse = gsap.to(glow, { opacity: 0.7, duration: 0.9, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.4 });
+            gsap.to(bar, { scaleX: 0.9, duration: MIN / 1000, ease: 'power1.out' });
+        } else {
+            [glow, hand, name, skip].forEach((el) => { el.style.opacity = '1'; });
+            if (motion) gsap.set(bar, { scaleX: 0.9 });
+            else bar.style.scale = '0.9 1';
+        }
+
+        // Selesai saat font dan halaman siap, dan minimal sudah tampil sebentar
+        const loaded = new Promise((res) => {
+            if (document.readyState === 'complete') res();
+            else addEventListener('load', res, { once: true });
+        });
+        const fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+        Promise.race([Promise.all([loaded, fonts, wait(MIN)]), wait(MAX)]).then(open);
+
+        loader.addEventListener('click', open);
+        addEventListener('keydown', onKey);
+    })();
+
     const scrollToTarget = (target) => {
         if (lenis) lenis.scrollTo(target, { offset: -70, duration: 1.4 });
         else target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
@@ -281,8 +368,14 @@
 
         if (motion && !reduce) {
             const words = $$('[data-split]', hero).flatMap(splitWords);
-            gsap.from(words, { yPercent: 125, duration: 1.2, ease: 'power4.out', stagger: 0.12, delay: 0.35 });
-            gsap.from($$('[data-hero-fade]', hero), { autoAlpha: 0, y: 24, duration: 0.9, ease: 'power3.out', stagger: 0.14, delay: 0.9 });
+
+            const intro = gsap.timeline({ paused: true });
+            intro.from(words, { yPercent: 125, duration: 1.2, ease: 'power4.out', stagger: 0.12 }, 0.35)
+                .from($$('[data-hero-fade]', hero), { autoAlpha: 0, y: 24, duration: 0.9, ease: 'power3.out', stagger: 0.14 }, 0.9);
+            let played = false;
+            playIntro = () => { if (!played) { played = true; intro.play(); } };
+            if (!document.documentElement.classList.contains('has-loader')) playIntro();
+
             gsap.fromTo($$('[data-hero-img]', hero), { scale: 1.08, yPercent: 0 }, {
                 scale: 1.2, yPercent: 9, ease: 'none',
                 scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },

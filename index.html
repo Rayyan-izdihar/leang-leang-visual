@@ -10,6 +10,15 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 1 106 122'%3E%3Crect x='26' y='60' width='50' height='56' rx='22' fill='%23c9532e'/%3E%3Cg stroke='%23c9532e' stroke-width='11' stroke-linecap='round'%3E%3Cpath d='M38 66L34 20M51 64L51 8M64 66L68 18M75 76L91 44M28 88L5 62'/%3E%3C/g%3E%3C/svg%3E">
 
     <script>
+        /* Tampilkan layar loading; pengaman: lepas otomatis bila skrip utama gagal jalan. */
+        (function () {
+            var d = document.documentElement;
+            d.classList.add('has-loader');
+            setTimeout(function () { d.classList.remove('has-loader'); }, 12000);
+        })();
+    </script>
+
+    <script>
         /* Pasang tema tersimpan sebelum halaman digambar agar tidak berkedip. */
         (function () {
             var d = document.documentElement;
@@ -51,6 +60,17 @@
 </head>
 
 <body class="overflow-x-clip bg-base-100 font-sans text-base-content antialiased">
+    <!-- Layar loading: cap tangan dicap lalu cahaya membuka halaman. data-theme="gua" membuat warnanya selalu tema gua -->
+    <div id="loader" data-theme="gua" role="status" aria-label="Memuat halaman Leang-Leang" class="fixed inset-0 z-[200] hidden flex-col items-center justify-center gap-6 bg-neutral text-base-content [.has-loader_&]:flex">
+        <div data-loader="glow" class="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(120vw,760px)] -translate-x-1/2 -translate-y-[58%] opacity-0 [background:radial-gradient(circle,color-mix(in_oklab,var(--color-accent)_24%,transparent),transparent_66%)]" aria-hidden="true"></div>
+                <svg data-loader="hand" class="relative aspect-[140/170] w-[clamp(140px,32vw,210px)] text-primary opacity-0" viewBox="0 0 140 170" aria-hidden="true" focusable="false"><use href="#hand-stencil"/></svg>
+        <p data-loader="name" class="relative text-[.8rem] font-bold uppercase tracking-[.34em] opacity-0">Leang-Leang</p>
+        <div data-loader="track" class="relative h-0.5 w-[min(220px,56vw)] overflow-hidden bg-base-content/20" aria-hidden="true">
+            <span data-loader="bar" class="block h-full origin-left scale-x-0 bg-accent"></span>
+        </div>
+        <button type="button" data-loader="skip" class="btn btn-ghost btn-sm absolute bottom-[calc(2.25rem+env(safe-area-inset-bottom,0px))] left-1/2 -translate-x-1/2 tracking-wider text-accent/70 opacity-0 hover:text-accent">Lewati</button>
+    </div>
+
     <a href="#informasi" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-3 focus:font-semibold focus:text-primary-content">Lewati ke konten utama</a>
     <div id="progress" class="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left scale-x-0 bg-primary" aria-hidden="true"></div>
 
@@ -172,10 +192,10 @@
         <!-- ========== HERO: dinding gua yang diterangi obor ========== -->
         <section id="beranda" data-hero class="relative isolate flex min-h-svh touch-pan-y items-end overflow-hidden bg-[#120d0a] text-[#f3eee2] [--tr:0px] [--tx:62%] [--ty:38%]" aria-labelledby="judul">
             <div class="absolute inset-0 -z-30 overflow-hidden" aria-hidden="true">
-                <img data-hero-img src="assets/images/tangan-leang-pettae.jpg" alt="" class="absolute inset-0 size-full object-cover brightness-[.3] saturate-75">
+                <img data-hero-img src="assets/images/tangan-leang-pettae.png" alt="" class="absolute inset-0 size-full object-cover brightness-[.3] saturate-75">
             </div>
             <div class="absolute inset-0 -z-20 overflow-hidden [mask-image:radial-gradient(circle_var(--tr)_at_var(--tx)_var(--ty),#000_0%,rgba(0,0,0,.9)_38%,transparent_100%)]" aria-hidden="true">
-                <img data-hero-img src="assets/images/tangan-leang-pettae.jpg" alt="" class="absolute inset-0 size-full object-cover brightness-110 contrast-105">
+                <img data-hero-img src="assets/images/tangan-leang-pettae.png" alt="" class="absolute inset-0 size-full object-cover brightness-110 contrast-105">
             </div>
             <div class="pointer-events-none absolute inset-0 -z-10 mix-blend-screen [background:radial-gradient(circle_var(--tr)_at_var(--tx)_var(--ty),rgba(255,190,110,.22),rgba(255,150,70,.08)_45%,transparent_72%)]" aria-hidden="true"></div>
             <div class="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-black/90 via-black/35 to-black/15" aria-hidden="true"></div>
