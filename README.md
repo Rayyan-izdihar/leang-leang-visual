@@ -2,8 +2,6 @@
   <img src="assets/images/logo.svg" alt="" width="56" align="absmiddle">&nbsp;Leang-Leang
 </h1>
 
----
-
 <p align="center">
   <img alt="HTML5" src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white&style=flat">
   <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black&style=flat">

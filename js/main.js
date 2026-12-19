@@ -316,8 +316,6 @@
     (function initHero() {
         const hero = $('[data-hero]');
         const stamps = $('[data-stamps]', hero);
-        const hint = $('[data-hint]', hero);
-        if (coarse) hint.textContent = 'Sentuh dan geser untuk menerangi dinding gua. Ketuk untuk menempelkan cap tangan.';
 
         let w = 0;
         let h = 0;
